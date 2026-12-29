@@ -1,0 +1,2 @@
+# Existing features
+Phase 0: documentation only. No functional features implemented or verified. Planned capabilities are in proposed-features.md. Update this inventory only when implementation exists, noting verification status.
