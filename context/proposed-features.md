@@ -1,10 +1,4 @@
-# Proposed MVP features
-- Landing: explain method, sample chart, clear start CTA.
-- Guest questionnaire: central ambition, horizon, priorities, measurable outcomes, obstacles, time, current circumstances and habits; skip optional sensitive questions.
-- Adaptive AI clarification: up to three useful follow-ups, editable answers, no forced disclosure.
-- Generate one central vision, eight distinct pillars and eight actionable habits per pillar; validate before rendering.
-- Grid editor: edit every unique value, synchronize duplicated pillar labels, undo, theme selection, local draft recovery, mobile pillar-by-pillar editing.
-- Export: printable PDF and high-resolution PNG; preview, no clipped text, consistent theme.
-- Privacy-friendly funnel metrics and protected simple admin reporting.
-- Error recovery: retry, provider fallback, manual/template generation when unavailable.
-Deferred: compulsory accounts, shared APEX SSO, cloud sync, habit tracking, payments, social feed, AI coaching. See roadmap and acceptance criteria.
+# Proposed features
+MVP phases: 1 landing and guest questionnaire; 2 AI clarification and validated generation with fallback; 3 9×9 grid; 4 editing and themes; 5 PNG/PDF exports; 6 simple privacy-aware analytics; 7 testing and deployment.
+Next: Phase 1. See [roadmap](../docs/roadmap.md) and [UX](../docs/user-experience.md) when needed.
+Deferred: compulsory accounts, shared SSO, cloud sync, habit tracking, payments and coaching.
