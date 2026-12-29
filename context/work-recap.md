@@ -1,2 +1,3 @@
-# Where we stopped
-2026-12-29: Phase 0 initiated. Existing APEX AI four-file context workflow inspected through GitHub and adapted to Vision64. New repository was empty. Documentation establishes proposed MVP scope; no runtime code, tests, deployment, database or provider credentials configured. Next: verify documentation commits and begin Phase 1 scaffold and questionnaire. Working product name requires confirmation because both Vision64 and Vision81 were mentioned.
+# Work recap
+2026-12-29: Phase 0 documentation created using APEX AI's four-file workflow. Detailed specifications relocated to docs/; context reserved for four concise files. No runtime code, tests, credentials or deployments yet.
+Next: Phase 1 application scaffold, landing and questionnaire. See [roadmap](../docs/roadmap.md).
