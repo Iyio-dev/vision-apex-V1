@@ -1,3 +1,4 @@
+import { VisionGrid } from "./VisionGrid";
 import { Commitments } from "./Commitments";
 import { reconcile } from "./schedule";
 import { Pillars } from "./Pillars";
@@ -148,6 +149,9 @@ function App() {
   function save(next) {
     if (next.pillars !== draft.pillars || next.answers !== draft.answers)
       next = reconcile(draft, next);
+    persist(next);
+  }
+  function persist(next) {
     setDraft(next);
     setError(false);
     if (blocked) return;
@@ -219,9 +223,19 @@ function App() {
         {!open ? (
           <Home start={() => setOpen(true)} has={has} confirmed={confirmed} />
         ) : (
-          <section className="editor">
-            {planning === "schedule" ? (
+          <section
+            className={planning === "grid" ? "editor grid-editor" : "editor"}
+          >
+            {planning === "grid" ? (
+              <VisionGrid
+                draft={draft}
+                save={save}
+                restoreSnapshot={persist}
+                back={() => setPlanning("schedule")}
+              />
+            ) : planning === "schedule" ? (
               <Commitments
+                grid={() => setPlanning("grid")}
                 draft={draft}
                 save={save}
                 back={() => setPlanning(true)}
@@ -352,6 +366,11 @@ function App() {
                   </>
                 )}
               </>
+            )}
+            {confirmed && draft.pillars.finished && !planning && (
+              <button className="text" onClick={() => setPlanning("grid")}>
+                Open vision grid <ArrowRight />
+              </button>
             )}
             <footer>
               <p>
