@@ -1,0 +1,43 @@
+# Phase 5B · Guided planning for 2027
+
+After Phase 5 and before checklists, reduce the work of turning a vision into an approved plan. The user chooses what matters. AI can offer drafts and explain concerns. The user makes the decisions. Only 5B.1 is in this implementation.
+
+## 5B.1 · Choose eight pillars
+
+After vision confirmation, show the vision, a live count, optional preset buttons and an equally accessible custom path. Start with zero choices. A tap confirms one name. Opening a chosen name lets the user add notes, rename or explicitly clear it. Preserve drafts, including notes without a name. Reorder without changing IDs. At eight, disable new additions while keeping editing available. Finish only with eight distinct approvals.
+
+Pass when preset, custom and mixed selections work with keyboard and touch layouts from 320px, duplicate names are blocked after Unicode, case and whitespace normalisation, reload preserves progress, and the picker sends no provider requests. Existing plans, backups and sync retain their format. Clearing a pillar keeps linked commitments as drafts for review.
+
+## 5B.2 · Ask what each pillar means
+
+Offer brief, skippable follow-ups using local options and free text. Use prior answers to skip known details. Ask up to three relevant questions per round, including available time where needed. Show editable answers before review.
+
+- Academics might mean exam preparation, study consistency, difficult subjects or time management.
+- Spiritual Life might mean reflection, prayer, study, community or something else. Only tailor suggestions to a particular tradition when the user supplies that context.
+- Always offer a custom answer. Preserve the person's wording and never preselect an intention.
+
+## 5B.3 · Review inputs together
+
+Block blank names and exact duplicates locally. Ask for clarification on obvious noise. After disclosure and consent, batch semantic review of vision, pillars and relevant notes. Flag likely overlap (Finance and Financial Growth), vague input, or an action entered as a category. For “Buy a laptop”, offer to move the action under a user-chosen pillar. Review misplaced commitments against their pillar too.
+
+Show the affected text, a short reason and a concrete alternative. Allow use suggestion, edit or keep original for subjective feedback. Never silently rewrite, merge or discard input. Recheck corrections, retain unaffected choices and let users continue manually on failure.
+
+## 5B.4 · Generate my 2027 Vision Grid
+
+One opt-in action starts up to eight independently validated batches, one per pillar, with up to eight suggestions per batch. Fill only vacancies. Show progress and partial results under their pillars, allow cancellation and retry only failed batches. The existing single-slot endpoint remains available. Do not loop over 64 single-slot calls.
+
+Each proposed routine, task or outcome needs an actionable title, measurable completion criterion, appropriate frequency, optional cue and realistic effort. Use stated availability, confirm scheduling details locally and preview the busiest week. Spread work across daily, weekly, monthly and yearly periods where appropriate. Do not impose a fixed distribution or treat 64 slots as daily duties.
+
+## 5B.5 · Review the grid
+
+Offer edit, reject, replace, add manually and regenerate for a single item or pillar. Show changes before replacing existing work. Preserve confirmed and manually edited items unless explicitly selected for replacement. Review one pillar or the whole grid before explicit bulk approval. Surface duplicates, missing fields and workload conflicts before finalisation. All views share the same stable IDs. Publishing requires eight approved commitments per pillar.
+
+## 5B.6 · Reliability and pilot checks
+
+- Use dedicated server credentials and the [provider order](ai-intelligence.md). Disclose recipients and shared fields before each generation or review action. Exclude unrelated answers and history. Never log personal content.
+- Define a versioned batch contract with bounded concurrency, response size, cost, timeouts and cancellation. Validate IDs, uniqueness, field lengths, timing and safety. Handle malformed output, rate limits and outages with bounded retries and provider fallback. Explain failures and keep manual entry available.
+- Store reviewed results in the user's draft. Reopening, editing or reordering costs no AI call. Ignore stale responses after edits. Never reuse private results across users. Test reload, interrupted batches, backup compatibility and sync conflicts.
+- Test keyboard, slow connections, narrow screens and physical phones. Verify real Vercel-to-Render routing and provider fallback with fictional inputs. Distinguish mocked checks from live results.
+- Pilot target: under five minutes from starting a vision to approving a meaningful grid. Measure completion time, drop-off, revisions and whether users recognise their priorities. Report observed results separately from the target. Do not rush review to hit the target.
+
+Phase 6 consumes approved schedules only. Keep checklist history compatible with backups and sync.

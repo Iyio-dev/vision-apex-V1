@@ -21,3 +21,7 @@ The server uses the first configured service that returns a valid suggestion. Re
 OpenRouter requests explicitly exclude OpenAI and Azure. Skip services without credentials. Retire the old VISION64_AI_* and VISION64_FALLBACK_* variables. No service is enabled by default. Failures, rate limits and invalid responses advance to the next configured service. If all fail, manual planning remains available. Publish retention terms before inviting live users. Dates, weekdays and estimates stay local.
 
 Per request allow up to three adapters and one shared repair, 280 output tokens per attempt, 4.5 seconds per call and 19 seconds overall. Cap requests at 12 per IP and 60 per process per minute. Use a shared limiter, verified proxy setup and provider spending controls before scaling. No semantic safety guarantee follows from structural validation. Review live outputs on nonpersonal fixtures before launch.
+
+## Planned Phase 5B changes
+
+[Guided planning](guided-planning.md) adds opt-in semantic review and per-pillar generation in later increments. The single-slot limits above apply only to the existing endpoint. Define and test separate batch budgets before rollout. Pillar selection and built-in questions stay local.

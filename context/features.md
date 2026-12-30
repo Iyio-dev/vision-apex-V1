@@ -9,3 +9,5 @@ Phase 3 adds 64 slots, individual approvals, completion criteria, optional cues,
 Phase 4 adds an editable 9×9 grid, 3×3 overview, individual pillar grids and mobile list. All views use the same pillar IDs and commitment slots. Includes zoom, three saved theme choices and 20-step session undo. Export is Phase 8.
 
 Phase 5 adds JSON backup, validated preview and restore, optional username accounts, one-time recovery codes, explicit upload and pull, revision checks and separate local, cloud and account deletion. See [continuity](../docs/continuity.md).
+
+Phase 5B.1 adds 18 local pillar suggestions alongside custom names. Selecting a suggestion confirms that name. No defaults or provider calls. Existing choices open for editing, and the count tracks distinct approvals. [Guided planning](../docs/guided-planning.md) describes later increments.

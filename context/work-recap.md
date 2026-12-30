@@ -14,4 +14,6 @@
 
 2026-12-30 — Merged PR #4. Phase 5 adds local backups and opt-in private sync. Local build, 26 Node tests, two-context Chromium backup checks and guest/grid flows at 320, 375, 768 and 1280px passed. Tested temporary SQLite storage only. No production deployment or physical device verification.
 
-Next after Phase 5 review is [Phase 6](../docs/roadmap.md), the four checklists and history. Include history in file validation and sync with backward compatibility.
+2026-12-30 — PR #5 merged. PR #6 added Vercel API routing to Render. Phase 5B now precedes Phase 6. [5B.1](../docs/guided-planning.md) introduces preset and custom selections with shared validation. Local build, 27 Node tests, grid and backup checks passed. Chromium touch emulation at 320, 375, 768 and 1280px verified eight preset selections and replacement in a completed plan without losing commitment text or contacting AI. [Mobile preview](../docs/phase-5b-1-mobile.png). No physical phone or production verification for this change.
+
+Next is 5B.2, optional personalised follow-ups. Preserve free text and existing notes.
