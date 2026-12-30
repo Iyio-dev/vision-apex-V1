@@ -567,3 +567,47 @@ dialog::backdrop {
     width: 14px;
   }
 }
+
+.interview {
+  overflow-wrap: anywhere;
+}
+.interview fieldset {
+  min-width: 0;
+  margin-top: 20px;
+}
+.interview legend {
+  font-weight: 800;
+}
+.interview .pillar-options {
+  margin-bottom: 0;
+}
+.interview textarea {
+  white-space: pre-wrap;
+}
+.interview-intro,
+.review-warning {
+  margin: 8px 0 18px;
+  background: #f5f1ff;
+  padding: 10px 16px 16px;
+  border-radius: 14px;
+}
+.pillar-answer {
+  display: block;
+  white-space: pre-wrap;
+  font-weight: 500;
+  font-size: 0.85rem;
+  margin-top: 6px;
+}
+
+.interview-intro label {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+}
+.interview-intro select {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 10px;
+  background: white;
+  padding: 8px;
+  border: 1px solid var(--line);
+}

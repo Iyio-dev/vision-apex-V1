@@ -11,3 +11,5 @@ Phase 4 adds an editable 9×9 grid, 3×3 overview, individual pillar grids and m
 Phase 5 adds JSON backup, validated preview and restore, optional username accounts, one-time recovery codes, explicit upload and pull, revision checks and separate local, cloud and account deletion. See [continuity](../docs/continuity.md).
 
 Phase 5B.1 adds 18 local pillar suggestions alongside custom names. Selecting a suggestion confirms that name. No defaults or provider calls. Existing choices open for editing, and the count tracks distinct approvals. [Guided planning](../docs/guided-planning.md) describes later increments.
+
+Phase 5B.2 adds optional local follow-ups for every preset and custom titles. Select priorities and time, edit notes, skip or revisit any pillar. Saved changes preserve commitment text and require reapproval only for the changed pillar. See [interview behaviour](../docs/user-experience.md#phase-5b2-acceptance).

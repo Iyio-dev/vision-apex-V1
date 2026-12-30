@@ -1,6 +1,6 @@
 # Phase 5B · Guided planning for 2027
 
-After Phase 5 and before checklists, reduce the work of turning a vision into an approved plan. The user chooses what matters. AI can offer drafts and explain concerns. The user makes the decisions. Only 5B.1 is in this implementation.
+After Phase 5 and before checklists, reduce the work of turning a vision into an approved plan. The user chooses what matters. AI can offer drafts and explain concerns. The user makes the decisions. This implementation covers 5B.1 and [5B.2](user-experience.md#phase-5b2-acceptance). Semantic review and generation are future increments.
 
 ## 5B.1 · Choose eight pillars
 
