@@ -123,7 +123,7 @@ function NumberField({ label, value, max, onChange }) {
     </label>
   );
 }
-function Editor({ draft, pillar, plan, change, start }) {
+export function Editor({ draft, pillar, plan, change, start, modal = false }) {
   const key = plan.slot;
   const x = plan.items[key] || emptyItem();
   const [error, setError] = useState("");
@@ -272,7 +272,7 @@ function Editor({ draft, pillar, plan, change, start }) {
           className="text"
           onClick={() => change({ slot: null })}
         >
-          Back to list
+          {modal ? "Cancel" : "Back to list"}
         </button>
         <button className="primary">Confirm commitment</button>
       </div>
@@ -305,7 +305,7 @@ function Editor({ draft, pillar, plan, change, start }) {
     </form>
   );
 }
-export function Commitments({ draft, save, back }) {
+export function Commitments({ draft, save, back, grid }) {
   const plan = draft.schedule || emptySchedule();
   const { items, slot, finished } = plan;
   const pillar = draft.pillars.items.find((p) => p.id === plan.pillar);
@@ -397,6 +397,9 @@ export function Commitments({ draft, save, back }) {
               </li>
             ))}
           </ol>
+          <button className="primary" onClick={grid}>
+            Open vision grid <ArrowRight />
+          </button>
           <h2>Review your week</h2>
           <label>
             Plan time zone

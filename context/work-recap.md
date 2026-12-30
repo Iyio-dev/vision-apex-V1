@@ -10,4 +10,6 @@
 
 2026-12-30 — Replaced generic providers with Cloudflare Workers AI, Cohere and OpenRouter. Build, 19 tests and four Chromium widths passed. Provider requests were simulated. No live credentials available.
 
-Next after Phase 3 review is [Phase 4](../docs/roadmap.md), editable grids and lists. Use pillar IDs and slot keys from src/schedule.js.
+2026-12-30 — PR #3 merged. Phase 4 adds interactive grids and list editing. Local build and 22 Node tests passed. Chromium guest flow and grid checks passed at 320, 375, 768 and 1280px. Grid tests include keyboard editing, undo, theme persistence, contrast and zoom with fictional data. No deployment or physical phone test.
+
+Next after Phase 4 review is [Phase 5](../docs/roadmap.md), guest backup and restore with optional private sync.
