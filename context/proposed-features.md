@@ -20,5 +20,5 @@
 - **8** · PNG and PDF grids, printable checklists and annual plan.
 - **9** · Minimal analytics, pilot, release verification and deployment.
 
-Phase 5 is merged. Phase 5B.1 is in review. Next is 5B.2. See [acceptance criteria](../docs/roadmap.md).
+Phase 5 is merged. Phases 5B.1 and 5B.2 are in review. Next is 5B.3, input review with optional AI. See [acceptance criteria](../docs/roadmap.md).
 Defer calendar view, social features, payments, coaching, native apps and shared SSO.

@@ -152,10 +152,46 @@ try {
     await click("Confirm pillar");
     await fits();
     await click("Finish pillars");
+    await page.getByRole("heading", { name: "Family", exact: true }).waitFor();
+    await button("Shared time").press("Space");
+    await click("Regular calls");
+    await click("Regular calls");
+    await click("10 minutes a week");
+    await click("30 minutes a week");
+    assert.equal(await field.inputValue(), "Shared time\n30 minutes a week");
+    await field.fill((await field.inputValue()) + "\nSunday lunch");
+    await fits();
+    if (process.env.SNAPSHOTS)
+      await page.screenshot({
+        path: "/tmp/interview" + width + ".png",
+        fullPage: true,
+      });
+    await click("Save and continue");
+    assert.equal(await field.inputValue(), "Fictional study notes");
+    await click("Skip pillar");
+    await click("Movement");
+    await click("Discard changes and exit");
+    assert.match(await slot(1).innerText(), /Sunday lunch/);
+    assert.doesNotMatch(await slot(3).innerText(), /Movement/);
     await page.reload();
     await click("View my vision");
     await click("View pillars");
     await page.getByText(/All eight pillars confirmed/).waitFor();
+    await click("Personalise my pillars");
+    assert.equal(
+      await field.inputValue(),
+      "Shared time\n30 minutes a week\nSunday lunch",
+    );
+    assert.ok((await button("10 minutes a week").count()) === 0);
+    await click("Review pillars");
+    await page.getByLabel("Start with").selectOption({ label: "Faith" });
+    await click("Personalise my pillars");
+    assert.equal(await button("Bible study").count(), 0);
+    await field.fill("a".repeat(399));
+    await click("Reflection");
+    await page.getByText(/exceed 400/).waitFor();
+    assert.equal((await field.inputValue()).length, 399);
+    await click("Discard changes and exit");
     await fits();
     if (process.env.SNAPSHOTS)
       await page.screenshot({

@@ -20,6 +20,8 @@ import {
   firstEmpty,
 } from "./pillars";
 
+import { PillarInterview } from "./PillarInterview";
+
 export function Pillars({ draft, save, back, startSchedule }) {
   const plan = draft.pillars;
   const { items, active, finished } = plan;
@@ -27,6 +29,8 @@ export function Pillars({ draft, save, back, startSchedule }) {
   const count = items.filter((p) => p.approved).length;
   const chosen = items.filter((p) => p.title || p.detail);
   const free = firstEmpty(items);
+  const [startId, setStartId] = useState(null);
+  const [round, setRound] = useState(null);
   const [error, setError] = useState("");
   const [remove, setRemove] = useState(false);
   const [hasNotes, setHasNotes] = useState(false);
@@ -47,7 +51,7 @@ export function Pillars({ draft, save, back, startSchedule }) {
     setHasNotes(Boolean(current?.detail));
     setError("");
     setRemove(false);
-  }, [active, finished]);
+  }, [active, finished, round]);
   function approve(e) {
     e.preventDefault();
     const issue = problem(items, current);
@@ -58,6 +62,20 @@ export function Pillars({ draft, save, back, startSchedule }) {
     }
     replace({ ...current, title: current.title.trim(), approved: true }, true);
   }
+  if (finished && round !== null)
+    return (
+      <PillarInterview
+        key={items[round].id}
+        draft={draft}
+        index={round}
+        go={setRound}
+        save={(id, detail) =>
+          change({
+            items: items.map((p) => (p.id === id ? { ...p, detail } : p)),
+          })
+        }
+      />
+    );
   if (current)
     return (
       <form className="pillars" onSubmit={approve}>
@@ -217,6 +235,39 @@ export function Pillars({ draft, save, back, startSchedule }) {
           </div>
         </>
       )}
+      {finished && (
+        <div className="interview-intro">
+          <label htmlFor="start-pillar">Start with</label>
+          <select
+            id="start-pillar"
+            value={startId ?? items[0].id}
+            onChange={(e) => setStartId(Number(e.target.value))}
+          >
+            {items.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.title}
+              </option>
+            ))}
+          </select>
+          <button
+            className="text"
+            onClick={() =>
+              setRound(
+                Math.max(
+                  0,
+                  items.findIndex((p) => p.id === startId),
+                ),
+              )
+            }
+          >
+            Personalise my pillars <ArrowRight size={17} />
+          </button>
+          <p className="meta">
+            Optional questions about your priorities and time. You can also go
+            straight to commitments.
+          </p>
+        </div>
+      )}
       {chosen.length > 0 && !finished && (
         <h3 className="chosen-title">Your choices</h3>
       )}
@@ -234,6 +285,9 @@ export function Pillars({ draft, save, back, startSchedule }) {
               <span>
                 {p.title.trim() || "Unnamed draft"}
                 <small>{p.approved ? "Confirmed" : "Draft"}</small>
+                {finished && p.detail && (
+                  <span className="pillar-answer">{p.detail}</span>
+                )}
               </span>
               {p.title ? <Pencil size={16} /> : <Plus size={18} />}
             </button>
@@ -277,7 +331,11 @@ export function Pillars({ draft, save, back, startSchedule }) {
           <button
             className="primary"
             disabled={!ready(items)}
-            onClick={() => change({ finished: true })}
+            onClick={() => {
+              change({ finished: true });
+              if (!draft.schedule && items.some((p) => !p.detail.trim()))
+                setRound(items.findIndex((p) => !p.detail.trim()));
+            }}
           >
             Finish pillars <ArrowRight />
           </button>

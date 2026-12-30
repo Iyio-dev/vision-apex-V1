@@ -407,7 +407,7 @@ function App() {
                 {warning || blocked
                   ? "Saving unavailable"
                   : has
-                    ? "Saved in this browser. Use Backups to save a separate copy."
+                    ? "This plan uses browser storage. Use Backups to save a separate copy."
                     : "Your answers stay in this browser. Clearing site data erases them."}
               </p>
               {!blocked && has && reset}
