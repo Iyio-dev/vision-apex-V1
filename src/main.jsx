@@ -1,3 +1,4 @@
+import { InputHint } from "./PlanReview";
 import { Continuity } from "./Continuity";
 import { VisionGrid } from "./VisionGrid";
 import { Commitments } from "./Commitments";
@@ -308,6 +309,7 @@ function App() {
                       placeholder="Write in your own words…"
                       onChange={(e) => save(edit(draft, step, e.target.value))}
                     />
+                    {!step && <InputHint value={answers[0]} />}
                     {error && (
                       <p id="error" role="alert">
                         Enter your main vision to continue.

@@ -1,6 +1,6 @@
 # Phase 5B · Guided planning for 2027
 
-After Phase 5 and before checklists, reduce the work of turning a vision into an approved plan. The user chooses what matters. AI can offer drafts and explain concerns. The user makes the decisions. This implementation covers 5B.1 and [5B.2](user-experience.md#phase-5b2-acceptance). Semantic review and generation are future increments.
+After Phase 5 and before checklists, reduce the work of turning a vision into an approved plan. The user chooses what matters. AI can offer drafts and explain concerns. The user makes the decisions. This implementation covers 5B.1, [5B.2](user-experience.md#phase-5b2-acceptance) and [5B.3](ai-intelligence.md#phase-5b3-plan-review). Full grid generation is next.
 
 ## 5B.1 · Choose eight pillars
 
@@ -21,6 +21,10 @@ Offer brief, skippable follow-ups using local options and free text. Use prior a
 Block blank names and exact duplicates locally. Ask for clarification on obvious noise. After disclosure and consent, batch semantic review of vision, pillars and relevant notes. Flag likely overlap (Finance and Financial Growth), vague input, or an action entered as a category. For “Buy a laptop”, offer to move the action under a user-chosen pillar. Review misplaced commitments against their pillar too.
 
 Show the affected text, a short reason and a concrete alternative. Allow use suggestion, edit or keep original for subjective feedback. Never silently rewrite, merge or discard input. Recheck corrections, retain unaffected choices and let users continue manually on failure.
+
+### 5B.3 acceptance checks
+
+Check obvious noise, likely overlaps and actions locally. Make the batch review available from the pillar summary and commitment overview. Never send a request on typing or loading. Require explicit sharing, reject malformed and unknown targets, and preserve manual planning on failure. A visible preview must precede saving a correction. Revalidate names and destinations, preserve IDs and untouched approvals, and never replace an occupied slot. A moved action always starts as a draft. Verify cancellation, keyboard operation, narrow screens and mocked provider failures.
 
 ## 5B.4 · Generate my 2027 Vision Grid
 

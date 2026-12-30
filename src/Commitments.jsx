@@ -1,3 +1,4 @@
+import { InputHint, PlanReview } from "./PlanReview";
 import React, { useState, useRef, useEffect } from "react";
 import { ArrowLeft, ArrowRight, Check, Plus, Pencil } from "lucide-react";
 import {
@@ -165,6 +166,7 @@ export function Editor({ draft, pillar, plan, change, start, modal = false }) {
           onChange={(e) => update({ text: e.target.value })}
         />
       </label>
+      <InputHint value={x.text} />
       <label>
         What counts as done?
         <input
@@ -380,6 +382,7 @@ export function Commitments({ draft, save, back, grid }) {
             Open a pillar to add commitments. Your schedule covers the remaining
             days of 2027.
           </p>
+          <PlanReview draft={draft} save={save} />
           <ol>
             {draft.pillars.items.map((p, i) => (
               <li key={p.id}>

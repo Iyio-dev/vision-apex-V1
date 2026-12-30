@@ -1,3 +1,4 @@
+import { InputHint, PlanReview } from "./PlanReview";
 import React, { useState, useEffect, useRef } from "react";
 import {
   ArrowLeft,
@@ -96,6 +97,7 @@ export function Pillars({ draft, save, back, startSchedule }) {
             replace({ ...current, title: e.target.value, approved: false })
           }
         />
+        <InputHint value={current.title} />
         {error && (
           <p role="alert" id="error">
             {error}
@@ -235,6 +237,7 @@ export function Pillars({ draft, save, back, startSchedule }) {
           </div>
         </>
       )}
+      {finished && <PlanReview draft={draft} save={save} />}
       {finished && (
         <div className="interview-intro">
           <label htmlFor="start-pillar">Start with</label>
