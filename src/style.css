@@ -656,3 +656,59 @@ dialog::backdrop {
   flex-wrap: wrap;
   gap: 4px 14px;
 }
+.generator {
+  background: linear-gradient(135deg, #f7f3ff, #fff9eb);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: clamp(14px, 3vw, 24px);
+  margin: 20px 0;
+  overflow-wrap: anywhere;
+}
+.generation-title {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--accent);
+}
+.generation-title svg {
+  flex-shrink: 0;
+}
+.generator p {
+  margin: 8px 0;
+}
+.generator .primary {
+  margin: 16px 0;
+  width: 100%;
+  justify-content: center;
+  white-space: normal;
+}
+.generator details {
+  border-top: 1px solid var(--line);
+  margin: 0;
+}
+.generator summary {
+  min-height: 44px;
+}
+.generator details p {
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+.generator progress {
+  width: 100%;
+  margin-top: 14px;
+  appearance: none;
+  background: #e7e0f4;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  height: 7px;
+}
+.generator progress::-webkit-progress-bar {
+  background: #e7e0f4;
+}
+.generator progress::-webkit-progress-value {
+  background: var(--accent);
+}
+.generator progress::-moz-progress-bar {
+  background: var(--accent);
+}

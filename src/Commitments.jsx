@@ -1,3 +1,4 @@
+import { GridGenerator } from "./GridGenerator";
 import { InputHint, PlanReview } from "./PlanReview";
 import React, { useState, useRef, useEffect } from "react";
 import { ArrowLeft, ArrowRight, Check, Plus, Pencil } from "lucide-react";
@@ -314,6 +315,7 @@ export function Commitments({ draft, save, back, grid }) {
   const start = [today(plan.zone), "2027-01-01"].sort().at(-1);
   const change = (patch) => save({ ...draft, schedule: { ...plan, ...patch } });
   const [week, setWeek] = useState("");
+  const [generating, setGenerating] = useState(false);
   const [ack, setAck] = useState(false);
   useEffect(() => {
     document.querySelector("h1")?.focus();
@@ -382,114 +384,128 @@ export function Commitments({ draft, save, back, grid }) {
             Open a pillar to add commitments. Your schedule covers the remaining
             days of 2027.
           </p>
-          <PlanReview draft={draft} save={save} />
-          <ol>
-            {draft.pillars.items.map((p, i) => (
-              <li key={p.id}>
-                <button
-                  className="slot"
-                  onClick={() => change({ pillar: p.id })}
-                >
-                  <b>{i + 1}</b>
-                  <span>
-                    {p.title}
-                    <small>{summary(p.id)} / 8 confirmed</small>
-                  </span>
-                  <ArrowRight size={18} />
-                </button>
-              </li>
-            ))}
-          </ol>
-          <button className="primary" onClick={grid}>
-            Open vision grid <ArrowRight />
-          </button>
-          <h2>Review your week</h2>
-          <label>
-            Plan time zone
-            <select
-              value={plan.zone}
-              onChange={(e) => settings({ zone: e.target.value })}
-            >
-              {[...new Set([plan.zone, ...zones])].map((z) => (
-                <option key={z}>{z}</option>
-              ))}
-            </select>
-          </label>
-          <NumberField
-            label="Available minutes per week (1–10,080)"
-            max={10080}
-            value={plan.budget}
-            onChange={(budget) => settings({ budget })}
+          {!generating && (
+            <NumberField
+              label="Available minutes per week (1–10,080)"
+              max={10080}
+              value={plan.budget}
+              onChange={(budget) => settings({ budget })}
+            />
+          )}
+          <GridGenerator
+            {...{ draft, plan, start, change, grid }}
+            busy={generating}
+            setBusy={setGenerating}
           />
-          <p>
-            Highest weekly estimate: {peak} min. {unknown} without time
-            estimates.
-          </p>
-          {impossible && (
-            <p role="alert">
-              Fixed commitments exceed 24 hours on {impossible}. Change their
-              timing or duration.
-            </p>
-          )}
-          {!!conflicts && (
-            <p role="alert">
-              {conflicts} weeks exceed your available time. Edit the commitments
-              before finishing.
-            </p>
-          )}
-          <label>
-            Week (month-day)
-            <select value={selected} onChange={(e) => setWeek(e.target.value)}>
-              {weeks.map((w, i) => (
-                <option key={i} value={i}>
-                  {weekLabel(i)} · {w.minutes} min
-                </option>
-              ))}
-            </select>
-          </label>
-          {weeks[selected].entries.map(({ x, n }) => (
-            <p key={x.text}>
-              {x.text} · {timing(x)} · {n} ×{" "}
-              {x.minutes ? x.minutes + " min" : "unknown"}
-            </p>
-          ))}
-          {!finished && (
-            <label className="ack">
-              <input
-                type="checkbox"
-                checked={ack}
-                onChange={(e) => setAck(e.target.checked)}
-              />
-              I reviewed my time zone, weekly workload and any missing
-              estimates.
-            </label>
-          )}
-          <div className="actions">
-            <button className="text" onClick={back}>
-              <ArrowLeft />
-              Back to pillars
-            </button>
-            {finished ? (
-              <p className="success">
-                <Check />
-                64 commitments confirmed
-              </p>
-            ) : (
-              <button
-                className="primary"
-                disabled={
-                  count !== 64 ||
-                  !ack ||
-                  !validBudget ||
-                  !!conflicts ||
-                  !!impossible
-                }
-                onClick={() => change({ finished: true })}
-              >
-                Finish plan
+          {!generating && (
+            <>
+              <PlanReview draft={draft} save={save} />
+              <ol>
+                {draft.pillars.items.map((p, i) => (
+                  <li key={p.id}>
+                    <button
+                      className="slot"
+                      onClick={() => change({ pillar: p.id })}
+                    >
+                      <b>{i + 1}</b>
+                      <span>
+                        {p.title}
+                        <small>{summary(p.id)} / 8 confirmed</small>
+                      </span>
+                      <ArrowRight size={18} />
+                    </button>
+                  </li>
+                ))}
+              </ol>
+              <button className="primary" onClick={grid}>
+                Open vision grid <ArrowRight />
               </button>
-            )}
-          </div>
+              <h2>Review your week</h2>
+              <label>
+                Plan time zone
+                <select
+                  value={plan.zone}
+                  onChange={(e) => settings({ zone: e.target.value })}
+                >
+                  {[...new Set([plan.zone, ...zones])].map((z) => (
+                    <option key={z}>{z}</option>
+                  ))}
+                </select>
+              </label>
+              <p>
+                Confirmed commitments only · Highest weekly estimate: {peak}{" "}
+                min. {unknown} without time estimates.
+              </p>
+              {impossible && (
+                <p role="alert">
+                  Fixed commitments exceed 24 hours on {impossible}. Change
+                  their timing or duration.
+                </p>
+              )}
+              {!!conflicts && (
+                <p role="alert">
+                  {conflicts} weeks exceed your available time. Edit the
+                  commitments before finishing.
+                </p>
+              )}
+              <label>
+                Week (month-day)
+                <select
+                  value={selected}
+                  onChange={(e) => setWeek(e.target.value)}
+                >
+                  {weeks.map((w, i) => (
+                    <option key={i} value={i}>
+                      {weekLabel(i)} · {w.minutes} min
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {weeks[selected].entries.map(({ x, n }) => (
+                <p key={x.text}>
+                  {x.text} · {timing(x)} · {n} ×{" "}
+                  {x.minutes ? x.minutes + " min" : "unknown"}
+                </p>
+              ))}
+              {!finished && (
+                <label className="ack">
+                  <input
+                    type="checkbox"
+                    checked={ack}
+                    onChange={(e) => setAck(e.target.checked)}
+                  />
+                  I reviewed my time zone, weekly workload and any missing
+                  estimates.
+                </label>
+              )}
+              <div className="actions">
+                <button className="text" onClick={back}>
+                  <ArrowLeft />
+                  Back to pillars
+                </button>
+                {finished ? (
+                  <p className="success">
+                    <Check />
+                    64 commitments confirmed
+                  </p>
+                ) : (
+                  <button
+                    className="primary"
+                    disabled={
+                      count !== 64 ||
+                      !ack ||
+                      !validBudget ||
+                      !!conflicts ||
+                      !!impossible
+                    }
+                    onClick={() => change({ finished: true })}
+                  >
+                    Finish plan
+                  </button>
+                )}
+              </div>
+            </>
+          )}
         </>
       )}
     </div>

@@ -20,4 +20,6 @@
 
 2026-12-30 — PRs #7 and #8 merged into main with successful Vercel checks. Phase 5B.3 adds local input hints, opt-in batched review and explicit corrections. Local production build, 39 Node tests, Chromium guest, grid, review and backup tests passed. Review checks included four widths, cancellation, failures, draft placement and mocked provider fallback. [Mobile preview with fictional data](../docs/phase-5b-3-mobile.png). No live review or physical phone verification. Render tracks release/vision64, so include the new server route in the release.
 
-Next is 5B.4, opt-in generation by pillar with partial recovery.
+2026-12-30 — PR #9 merged. Vercel reported success and Render marked the same revision live on release/vision64. Phase 5B.4 adds one-action generation, two concurrent pillar batches, cancellation, partial retry and a draft workload estimate. Local build and 46 Node tests passed. Chromium tests for guest planning, generation, review and grid passed at 320, 375, 768 and 1280px. Backup checks passed. [Mobile preview](../docs/phase-5b-4-mobile.png) uses fictional data. Generation used simulated provider responses, with no physical device or live generation verification.
+
+Next is 5B.5, explicit bulk review, regeneration and approval. Release the backend revision on Render alongside the frontend after merge.

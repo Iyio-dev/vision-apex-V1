@@ -1,6 +1,6 @@
 # Phase 5B · Guided planning for 2027
 
-After Phase 5 and before checklists, reduce the work of turning a vision into an approved plan. The user chooses what matters. AI can offer drafts and explain concerns. The user makes the decisions. This implementation covers 5B.1, [5B.2](user-experience.md#phase-5b2-acceptance) and [5B.3](ai-intelligence.md#phase-5b3-plan-review). Full grid generation is next.
+After Phase 5 and before checklists, reduce the work of turning a vision into an approved plan. The user chooses what matters. AI can offer drafts and explain concerns. The user makes the decisions. This implementation covers 5B.1, [5B.2](user-experience.md#phase-5b2-acceptance), [5B.3](ai-intelligence.md#phase-5b3-plan-review) and [5B.4](ai-intelligence.md#phase-5b4-grid-generation). Bulk approval is next.
 
 ## 5B.1 · Choose eight pillars
 
@@ -31,6 +31,10 @@ Check obvious noise, likely overlaps and actions locally. Make the batch review 
 One opt-in action starts up to eight independently validated batches, one per pillar, with up to eight suggestions per batch. Fill only vacancies. Show progress and partial results under their pillars, allow cancellation and retry only failed batches. The existing single-slot endpoint remains available. Do not loop over 64 single-slot calls.
 
 Each proposed routine, task or outcome needs an actionable title, measurable completion criterion, appropriate frequency, optional cue and realistic effort. Use stated availability, confirm scheduling details locally and preview the busiest week. Spread work across daily, weekly, monthly and yearly periods where appropriate. Do not impose a fixed distribution or treat 64 slots as daily duties.
+
+### 5B.4 acceptance checks
+
+One consented action fills empty slots in up to eight pillar requests. Verify 64 unapproved suggestions, all four periods, budget warnings, protected partial drafts and approvals, per-pillar validation, bounded concurrency, cancellation, reload and retry without re-requesting successful batches. Provider output must never choose a destination or grant approval.
 
 ## 5B.5 · Review the grid
 
