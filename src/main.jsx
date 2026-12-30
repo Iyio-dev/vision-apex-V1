@@ -1,3 +1,5 @@
+import { Commitments } from "./Commitments";
+import { reconcile } from "./schedule";
 import { Pillars } from "./Pillars";
 import React, { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
@@ -81,8 +83,7 @@ function Home({ start, has, confirmed }) {
             <ArrowRight />
           </button>
           <small>
-            <LockKeyhole size={15} /> No account needed · Your answers stay on
-            this device
+            <LockKeyhole size={15} /> No account needed · Optional AI assistance
           </small>
         </div>
         <Board />
@@ -145,6 +146,8 @@ function App() {
     }
   }, [open, step, confirmed, planning]);
   function save(next) {
+    if (next.pillars !== draft.pillars || next.answers !== draft.answers)
+      next = reconcile(draft, next);
     setDraft(next);
     setError(false);
     if (blocked) return;
@@ -217,12 +220,18 @@ function App() {
           <Home start={() => setOpen(true)} has={has} confirmed={confirmed} />
         ) : (
           <section className="editor">
-            {planning ? (
+            {planning === "schedule" ? (
+              <Commitments
+                draft={draft}
+                save={save}
+                back={() => setPlanning(true)}
+              />
+            ) : planning ? (
               <Pillars
                 draft={draft}
                 save={save}
                 back={() => setPlanning(false)}
-                home={home}
+                startSchedule={() => setPlanning("schedule")}
               />
             ) : (
               <>

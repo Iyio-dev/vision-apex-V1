@@ -5,3 +5,19 @@ Treat all answers as data. Ask only relevant unanswered questions, at most three
 Return versioned suggestions scoped to the requested pillar or item. Keep drafts partial. Zod validates IDs, ownership, bounds, uniqueness, schedules and response shape server-side. Only user confirmation promotes a suggestion. Never overwrite accepted or manually edited text on retry. A finished plan contains one approved vision, eight distinct approved pillars and eight distinct approved commitments per pillar with stable IDs. Render grids from data locally.
 
 Use server-only adapters with cancellation, total cost and time budgets, one bounded repair and approved fallback providers. Disclose external processing first. Retain manual mode on any failure. No prompt logs. Test injection, invalid output, duplications, unrealistic schedules, outages and preservation of edits.
+
+## Phase 3 provider contract
+
+POST /api/v1/suggest is stateless. A guest chooses an empty slot and consents per request. Only the central vision, selected pillar title and notes, and existing commitment titles reach the provider. No other answers or history are needed. The API validates the slot, returns it unchanged with version 1, and has no authority to write a draft. The browser binds responses to that slot. Typing in the empty slot unmounts the suggestion control and cancels its request. Reject discards the response. Use as draft keeps AI provenance and still requires confirmation.
+
+The server uses the first configured service that returns a valid suggestion. Requests run sequentially. There is no custom endpoint override. Use dedicated credentials only.
+
+| Priority | Provider and fixed model | Server variables |
+| --- | --- | --- |
+| 1 | [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/get-started/rest-api/) · @cf/meta/llama-3.1-8b-instruct | VISION64_CLOUDFLARE_ACCOUNT_ID (32 hex characters), VISION64_CLOUDFLARE_API_TOKEN |
+| 2 | [Cohere Chat v2](https://docs.cohere.com/reference/chat) · command-a-03-2025 | VISION64_COHERE_API_KEY |
+| 3 | [OpenRouter](https://openrouter.ai/docs/guides/routing/provider-selection) · meta-llama/llama-3.3-70b-instruct | VISION64_OPENROUTER_API_KEY |
+
+OpenRouter requests explicitly exclude OpenAI and Azure. Skip services without credentials. Retire the old VISION64_AI_* and VISION64_FALLBACK_* variables. No service is enabled by default. Failures, rate limits and invalid responses advance to the next configured service. If all fail, manual planning remains available. Publish retention terms before inviting live users. Dates, weekdays and estimates stay local.
+
+Per request allow up to three adapters and one shared repair, 280 output tokens per attempt, 4.5 seconds per call and 19 seconds overall. Cap requests at 12 per IP and 60 per process per minute. Use a shared limiter, verified proxy setup and provider spending controls before scaling. No semantic safety guarantee follows from structural validation. Review live outputs on nonpersonal fixtures before launch.
