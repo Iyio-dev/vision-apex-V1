@@ -10,6 +10,14 @@ Use server-only adapters with cancellation, total cost and time budgets, one bou
 
 POST /api/v1/suggest is stateless. A guest chooses an empty slot and consents per request. Only the central vision, selected pillar title and notes, and existing commitment titles reach the provider. No other answers or history are needed. The API validates the slot, returns it unchanged with version 1, and has no authority to write a draft. The browser binds responses to that slot. Typing in the empty slot unmounts the suggestion control and cancels its request. Reject discards the response. Use as draft keeps AI provenance and still requires confirmation.
 
-Configure an HTTPS chat-completions endpoint accepting Bearer authentication, model, messages and max_tokens. The server expects choices[0].message.content to contain a JSON object with text, criterion, cue, kind and period. The guest selects specific dates, weekdays and estimates locally. No provider is enabled by default. Only configure a fallback approved for the same data. Publish provider identity and retention terms before inviting live users.
+The server uses the first configured service that returns a valid suggestion. Requests run sequentially. There is no custom endpoint override. Use dedicated credentials only.
 
-Per request allow up to two adapters and one shared repair, 280 output tokens per attempt, 4.5 seconds per call and 12 seconds overall. Cap requests at 12 per IP and 60 per process per minute. Use a shared limiter, verified proxy setup and provider spending controls before scaling. No semantic safety guarantee follows from structural validation. Review live outputs on nonpersonal fixtures before launch.
+| Priority | Provider and fixed model | Server variables |
+| --- | --- | --- |
+| 1 | [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/get-started/rest-api/) · @cf/meta/llama-3.1-8b-instruct | VISION64_CLOUDFLARE_ACCOUNT_ID (32 hex characters), VISION64_CLOUDFLARE_API_TOKEN |
+| 2 | [Cohere Chat v2](https://docs.cohere.com/reference/chat) · command-a-03-2025 | VISION64_COHERE_API_KEY |
+| 3 | [OpenRouter](https://openrouter.ai/docs/guides/routing/provider-selection) · meta-llama/llama-3.3-70b-instruct | VISION64_OPENROUTER_API_KEY |
+
+OpenRouter requests explicitly exclude OpenAI and Azure. Skip services without credentials. Retire the old VISION64_AI_* and VISION64_FALLBACK_* variables. No service is enabled by default. Failures, rate limits and invalid responses advance to the next configured service. If all fail, manual planning remains available. Publish retention terms before inviting live users. Dates, weekdays and estimates stay local.
+
+Per request allow up to three adapters and one shared repair, 280 output tokens per attempt, 4.5 seconds per call and 19 seconds overall. Cap requests at 12 per IP and 60 per process per minute. Use a shared limiter, verified proxy setup and provider spending controls before scaling. No semantic safety guarantee follows from structural validation. Review live outputs on nonpersonal fixtures before launch.

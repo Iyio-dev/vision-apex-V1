@@ -31,7 +31,7 @@ function Ideas({ draft, pillar, plan, apply }) {
       const response = await fetch("/api/v1/suggest", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        signal: AbortSignal.any([c.signal, AbortSignal.timeout(15000)]),
+        signal: AbortSignal.any([c.signal, AbortSignal.timeout(21000)]),
         body: JSON.stringify({
           consent: true,
           slot: plan.slot,
@@ -62,8 +62,9 @@ function Ideas({ draft, pillar, plan, apply }) {
       <summary>Get an optional AI suggestion</summary>
       <p>
         Requesting an idea sends your vision, this pillar and its notes, and
-        existing commitment titles to the configured AI service and possibly its
-        fallback. Avoid sensitive details.
+        existing commitment titles to Cloudflare Workers AI, then Cohere and
+        OpenRouter if needed. Unconfigured services are skipped. Avoid sensitive
+        details.
       </p>
       {busy ? (
         <button

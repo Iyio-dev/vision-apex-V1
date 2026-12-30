@@ -8,4 +8,6 @@
 
 2026-12-30 — PR #2 merged. Phase 3 adds scheduled commitments and optional suggestions. Build, 14 Node tests and Chromium at 320, 375, 768 and 1280px passed. All 64 manual approvals tested at 375px. AI adapter and UI tests used mocks. No dedicated provider configured, physical device test or deployment.
 
+2026-12-30 — Replaced generic providers with Cloudflare Workers AI, Cohere and OpenRouter. Build, 19 tests and four Chromium widths passed. Provider requests were simulated. No live credentials available.
+
 Next after Phase 3 review is [Phase 4](../docs/roadmap.md), editable grids and lists. Use pillar IDs and slot keys from src/schedule.js.

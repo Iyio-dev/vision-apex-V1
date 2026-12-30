@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { generate, suggestions } from "../server/suggestions.js";
+import { generate, suggestions, providers } from "../server/suggestions.js";
 import express from "express";
 const input = {
   consent: true,
@@ -76,4 +76,94 @@ test("HTTP route requires consent and rate limits requests", async (t) => {
   assert.equal((await post({ ...input, consent: false })).status, 400);
   for (let i = 0; i < 12; i++) assert.equal((await post(input)).status, 200);
   assert.equal((await post(input)).status, 429);
+});
+
+const config = {
+  VISION64_CLOUDFLARE_ACCOUNT_ID: "a".repeat(32),
+  VISION64_CLOUDFLARE_API_TOKEN: "cf",
+  VISION64_COHERE_API_KEY: "co",
+  VISION64_OPENROUTER_API_KEY: "or",
+};
+function simulate(env, replies) {
+  const calls = [];
+  const adapters = providers(env, async (url, options) => {
+    calls.push({
+      url,
+      token: options.headers.Authorization,
+      body: JSON.parse(options.body),
+    });
+    const reply = replies.shift();
+    if (!reply) throw Error("No reply");
+    return typeof reply === "number"
+      ? new Response(null, { status: reply })
+      : Response.json(reply);
+  });
+  return { adapters, calls };
+}
+test("Cloudflare native result stops the chain", async () => {
+  const { calls, adapters } = simulate(config, [
+    { success: true, result: { response: JSON.stringify(idea) } },
+  ]);
+  assert.deepEqual((await generate(input, adapters, signal())).item, idea);
+  assert.equal(calls.length, 1);
+  assert.equal(
+    calls[0].url,
+    "https://api.cloudflare.com/client/v4/accounts/" +
+      config.VISION64_CLOUDFLARE_ACCOUNT_ID +
+      "/ai/run/@cf/meta/llama-3.1-8b-instruct",
+  );
+  assert.equal(calls[0].token, "Bearer cf");
+  assert.equal(calls[0].body.model, undefined);
+});
+test("Cloudflare failure proceeds to Cohere v2 text", async () => {
+  const { calls, adapters } = simulate(config, [
+    { success: false, result: { response: JSON.stringify(idea) } },
+    { message: { content: [{ type: "text", text: JSON.stringify(idea) }] } },
+  ]);
+  assert.deepEqual((await generate(input, adapters, signal())).item, idea);
+  assert.equal(calls.length, 2);
+  assert.equal(calls[1].url, "https://api.cohere.com/v2/chat");
+  assert.equal(calls[1].body.model, "command-a-03-2025");
+  assert.equal(calls[1].token, "Bearer co");
+});
+test("429 and malformed Cohere responses reach only the pinned OpenRouter model", async () => {
+  const invalid = { message: { content: [{ type: "text", text: "invalid" }] } };
+  const { calls, adapters } = simulate(config, [
+    429,
+    invalid,
+    invalid,
+    { choices: [{ message: { content: JSON.stringify(idea) } }] },
+  ]);
+  assert.deepEqual((await generate(input, adapters, signal())).item, idea);
+  assert.deepEqual(
+    calls.map((c) => c.token),
+    ["Bearer cf", "Bearer co", "Bearer co", "Bearer or"],
+  );
+  const last = calls.at(-1);
+  assert.equal(last.url, "https://openrouter.ai/api/v1/chat/completions");
+  assert.equal(last.body.model, "meta-llama/llama-3.3-70b-instruct");
+  assert.deepEqual(last.body.provider.ignore, ["openai", "azure"]);
+});
+test("skips incomplete configuration and ignores legacy arbitrary endpoints", () => {
+  assert.equal(
+    providers({
+      ...config,
+      VISION64_CLOUDFLARE_ACCOUNT_ID: "",
+      VISION64_COHERE_API_KEY: " ",
+    }).length,
+    1,
+  );
+  assert.equal(
+    providers({
+      VISION64_AI_URL: "https://example.org",
+      VISION64_AI_MODEL: "old",
+      VISION64_AI_KEY: "old",
+    }).length,
+    0,
+  );
+});
+test("all services unavailable leave manual mode available", async () => {
+  const { calls, adapters } = simulate(config, [503, 429, 503]);
+  await assert.rejects(generate(input, adapters, signal()));
+  assert.equal(calls.length, 3);
 });

@@ -12,4 +12,4 @@ Contributors start with [AGENTS.md](AGENTS.md) and [context](context/). See the 
 
 After finishing the pillars, select **Plan commitments**. Enter a weekly time budget, open a pillar, and choose one of its eight slots. Confirm each commitment, review the busiest weeks, then finish the plan. [Mobile example](docs/phase-3-mobile.png).
 
-Manual planning requires no keys. For optional suggestions, supply dedicated Vision64 server variables from .env.example and start the built server with `node --env-file=.env server/index.js`. Vite forwards /api requests to port 3000 in development. See [AI setup and limits](docs/ai-intelligence.md). Never put provider keys in VITE variables.
+Manual planning requires no keys. The server tries Cloudflare Workers AI, Cohere and OpenRouter in order, skipping unconfigured services. For optional suggestions, supply dedicated Vision64 server variables from .env.example and start the built server with `node --env-file=.env server/index.js`. Vite forwards /api requests to port 3000 in development. See [AI setup and limits](docs/ai-intelligence.md). Never put provider keys in VITE variables.
