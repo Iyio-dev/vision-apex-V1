@@ -101,3 +101,32 @@ export function followUp(title, context) {
     "What would a meaningful first step for “" + title.trim() + "” look like?"
   );
 }
+
+// Suggestions are labels only. Saved plans keep the user's exact spelling.
+export const pillarChoices = [
+  "Discipline",
+  "Personal Growth",
+  "Spiritual Life",
+  "Academics",
+  "Finance",
+  "Health",
+  "Career",
+  "Entrepreneurship",
+  "Relationships",
+  "Reading",
+  "Leadership",
+  "Impact",
+  "Creativity",
+  "Communication",
+  "Family",
+  "Skills",
+  "Mental Wellbeing",
+  "Productivity",
+];
+
+export function matchingPillar(items, title) {
+  return items.find((p) => normal(p.title) === normal(title));
+}
+export function firstEmpty(items) {
+  return items.find((p) => !p.title && !p.detail);
+}

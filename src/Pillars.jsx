@@ -9,14 +9,24 @@ import {
   Pencil,
   Trash2,
 } from "lucide-react";
-import { emptyPillar, followUp, problem, ready, move } from "./pillars";
+import {
+  emptyPillar,
+  followUp,
+  problem,
+  ready,
+  move,
+  pillarChoices,
+  matchingPillar,
+  firstEmpty,
+} from "./pillars";
 
 export function Pillars({ draft, save, back, startSchedule }) {
   const plan = draft.pillars;
   const { items, active, finished } = plan;
-  const index = items.findIndex((p) => p.id === active);
-  const current = items[index];
+  const current = items.find((p) => p.id === active);
   const count = items.filter((p) => p.approved).length;
+  const chosen = items.filter((p) => p.title || p.detail);
+  const free = firstEmpty(items);
   const [error, setError] = useState("");
   const [remove, setRemove] = useState(false);
   const [hasNotes, setHasNotes] = useState(false);
@@ -51,7 +61,7 @@ export function Pillars({ draft, save, back, startSchedule }) {
   if (current)
     return (
       <form className="pillars" onSubmit={approve}>
-        <p className="eyebrow">2027 / PILLAR {index + 1} OF 8</p>
+        <p className="eyebrow">2027 / PILLAR DETAILS</p>
         <h1 tabIndex={-1}>Name this pillar</h1>
         <p>Choose one part of your life that supports your vision.</p>
         <blockquote>{draft.answers[0]}</blockquote>
@@ -143,64 +153,109 @@ export function Pillars({ draft, save, back, startSchedule }) {
       </h1>
       <blockquote>{draft.answers[0]}</blockquote>
       {!finished && (
+        <p>
+          Choose eight areas that matter to you. Tap a name to add it, or a
+          selected name to edit or remove it.
+        </p>
+      )}
+      <div className="pillar-progress">
+        <p className="meta" role="status">
+          {count} of 8 confirmed
+          {!finished &&
+            !free &&
+            (count === 8 ? " · Ready to finish" : " · Review your drafts")}
+        </p>
+        <div className="track" aria-hidden="true">
+          {items.map((p, i) => (
+            <i key={p.id} className={i < count ? "active" : ""} />
+          ))}
+        </div>
+      </div>
+      {!finished && (
         <>
-          <p>
-            Name eight areas of your life that matter to this vision. Start with
-            the ones you know and come back anytime.
-          </p>
-          <details>
-            <summary>Need inspiration?</summary>
-            <p>
-              Think about who you want to spend time with, what you want to
-              learn or where you want to make a difference. Examples include
-              family, creativity and community.
-            </p>
-          </details>
+          <button
+            className="custom-pillar"
+            disabled={!free}
+            onClick={() => change({ active: free.id })}
+          >
+            <Plus size={17} aria-hidden="true" /> Create your own pillar
+          </button>
+          <div
+            className="pillar-options"
+            role="group"
+            aria-label="Suggested pillars"
+          >
+            {pillarChoices.map((title) => {
+              const existing = matchingPillar(items, title);
+              return (
+                <button
+                  key={title}
+                  type="button"
+                  aria-pressed={Boolean(existing)}
+                  disabled={!existing && !free}
+                  onClick={() => {
+                    if (existing) return change({ active: existing.id });
+                    if (free)
+                      change({
+                        items: items.map((p) =>
+                          p.id === free.id
+                            ? { ...p, title, approved: true }
+                            : p,
+                        ),
+                      });
+                  }}
+                >
+                  {existing ? (
+                    <Check aria-hidden="true" size={16} />
+                  ) : (
+                    <Plus aria-hidden="true" size={16} />
+                  )}
+                  {title}
+                </button>
+              );
+            })}
+          </div>
         </>
       )}
-      <p className="meta" role="status">
-        {count} of 8 confirmed
-      </p>
-      <div className="track">
-        {items.map((p) => (
-          <i key={p.id} className={p.approved ? "active" : ""} />
-        ))}
-      </div>
+      {chosen.length > 0 && !finished && (
+        <h3 className="chosen-title">Your choices</h3>
+      )}
       <ol>
-        {items.map((p, i) => (
+        {chosen.map((p, i) => (
           <li key={p.id}>
             <button
               className="slot"
               aria-label={
-                "Pillar " + (i + 1) + ": " + (p.title || "Add pillar")
+                "Pillar " + (i + 1) + ": " + (p.title.trim() || "Unnamed draft")
               }
               onClick={() => change({ active: p.id })}
             >
               <b>{i + 1}</b>
               <span>
-                {p.title || "Add pillar"}
-                {(p.title || p.detail) && (
-                  <small>{p.approved ? "Confirmed" : "Draft"}</small>
-                )}
+                {p.title.trim() || "Unnamed draft"}
+                <small>{p.approved ? "Confirmed" : "Draft"}</small>
               </span>
               {p.title ? <Pencil size={16} /> : <Plus size={18} />}
             </button>
-            {(p.title || p.detail) && (
-              <div className="flex">
-                {[-1, 1].map((n) => (
-                  <button
-                    key={n}
-                    aria-label={"Move " + p.title + (n < 0 ? " up" : " down")}
-                    disabled={i + n < 0 || i + n >= items.length}
-                    onClick={() =>
-                      change({ items: move(items, i, n), finished: false })
-                    }
-                  >
-                    {n < 0 ? <ChevronUp /> : <ChevronDown />}
-                  </button>
-                ))}
-              </div>
-            )}
+            <div className="flex">
+              {[-1, 1].map((n) => (
+                <button
+                  key={n}
+                  aria-label={"Move " + p.title + (n < 0 ? " up" : " down")}
+                  disabled={!chosen[i + n]}
+                  onClick={() => {
+                    const from = items.indexOf(p);
+                    const to = items.indexOf(chosen[i + n]);
+                    change({
+                      items: move(items, from, to - from),
+                      finished: false,
+                    });
+                  }}
+                >
+                  {n < 0 ? <ChevronUp /> : <ChevronDown />}
+                </button>
+              ))}
+            </div>
           </li>
         ))}
       </ol>

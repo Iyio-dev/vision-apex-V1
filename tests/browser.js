@@ -73,7 +73,35 @@ try {
       page.getByRole("button", { name: new RegExp("^Pillar " + i + ":") });
     const title = page.locator("#pillar");
     assert.ok(await button("Finish pillars").isDisabled());
-    await slot(1).click();
+    const custom = "Create your own pillar";
+    const selected = page.locator('.pillar-options [aria-pressed="true"]');
+    assert.equal(await selected.count(), 0);
+    assert.equal(await page.locator(".pillar-options button").count(), 18);
+    await button("Spiritual Life").press("Space");
+    await fits();
+    if (process.env.SNAPSHOTS)
+      await page.screenshot({
+        path: "/tmp/picker" + width + ".png",
+        fullPage: true,
+      });
+    await page.reload();
+    await click("View my vision");
+    await click("Resume pillars");
+    assert.equal(await selected.count(), 1);
+    await click(custom);
+    await title.fill("  ＳＰＩＲＩＴＵＡＬ   life ");
+    await click("Confirm pillar");
+    await page.getByText(/already exists/).waitFor();
+    await click("Clear pillar");
+    await click("Remove pillar");
+    await click("Spiritual Life");
+    assert.equal(await title.inputValue(), "Spiritual Life");
+    await click("Clear pillar");
+    await click("Cancel");
+    await click("Clear pillar");
+    await click("Remove pillar");
+    assert.equal(await selected.count(), 0);
+    await click(custom);
     await click("Confirm pillar");
     await page.getByRole("alert").waitFor();
     await title.fill("Education");
@@ -84,25 +112,35 @@ try {
     await click("Resume pillars");
     assert.equal(await field.inputValue(), "Fictional study notes");
     await click("Confirm pillar");
-    await slot(2).click();
+    await click(custom);
     await title.fill(" education ");
     await click("Confirm pillar");
     await page.getByText(/already exists/).waitFor();
     await click("Clear pillar");
     await click("Remove pillar");
-    for (const [i, label] of [
-      "Family",
+    await click("Family");
+    for (const label of [
       "Fitness",
       "Music",
       "Business",
       "Faith",
       "Community",
       "Travel",
-    ].entries()) {
-      await slot(i + 2).click();
+    ]) {
+      await click(custom);
       await title.fill(label);
       await click("Confirm pillar");
     }
+    assert.ok(await button("Discipline").isDisabled());
+    assert.ok(await button(custom).isDisabled());
+    assert.ok(await button("Finish pillars").isEnabled());
+    await click("Family");
+    await click("Clear pillar");
+    await click("Remove pillar");
+    await click("Move Fitness up");
+    assert.match(await slot(1).innerText(), /Fitness/);
+    await click("Move Fitness down");
+    await click("Family");
     await click("Move Education down");
     assert.match(await slot(2).innerText(), /Education/);
     await slot(2).click();

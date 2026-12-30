@@ -102,7 +102,7 @@ function Home({ start, has, confirmed }) {
             [
               Grid3X3,
               "Choose eight pillars",
-              "Name, organise and confirm the areas that support your vision.",
+              "Pick from suggestions or add your own areas of focus.",
             ],
             [
               CalendarCheck,

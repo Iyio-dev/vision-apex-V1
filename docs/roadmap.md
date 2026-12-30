@@ -10,6 +10,7 @@ Each phase gets a reviewable PR, tests and a short context recap. Phase numbers 
 | 3 · Commitments | Preserve user text. Validate exactly eight approved items per pillar before publishing the full grid. Confirm timing and completion criteria. Review time conflicts. Test malformed responses, duplicates, cancellation, timeout and manual completion. |
 | 4 · Presentation | One model drives 81 cells, 3×3 detail views and accessible lists. Edits update both labels. Verify undo, mobile zoom and contrast. |
 | 5 · Continuity | Guests can export and restore versioned data without signing in. Optional accounts sync only after consent. Test isolation, conflict resolution, deletion and recovery. |
+| 5B · [Guided planning](guided-planning.md) | Verify local pillar choices, tailored questions, explainable review, one-action generation, explicit approval and recovery in six increments before execution. |
 | 6 · Execution | Verify all four periods, selected weekdays, weekly quotas, deadlines, undo, missed dates and year boundaries without duplicate credit. |
 | 7 · Review | Separate scheduled adherence from confirmed outcomes. Display by pillar and period. Schedule changes preserve historical records. |
 | 8 · Export | Check high-resolution PNG, PDF and printable checklists against edited plans, long text and actual page margins. |
