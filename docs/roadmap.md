@@ -1,10 +1,18 @@
-# MVP implementation roadmap
-0 Documentation: product, scope, workflow and specifications committed.
-1 Foundation: client/server scaffold, responsive landing, questionnaire, local draft, health route; test navigation and validation.
-2 AI: structured contract, adapters, clarification, generation, bounded fallback and manual template; mock and live checks separately.
-3 Grid: deterministic 81-cell mapping, 64 actions, responsive preview; unit tests for mapping and synchronization.
-4 Editor: inline/pillar edits, undo, themes, recovery, accessibility.
-5 Export: PNG/PDF preview, high-resolution output, print checks and long-text fixtures.
-6 Analytics: minimal events, protected admin funnel and privacy notice; test deduplication and no goal leakage.
-7 Release: CI, production build, browser/mobile tests, configured Vercel/Render, smoke tests, pilot feedback and fixes.
-Each phase requires proposal, implementation, tests, recap and review. No shared SSO or extra products in MVP. Dates depend on access and quality gates.
+# 2027 release plan
+
+Each phase gets a reviewable PR, tests and a short context recap. Phase numbers describe scope, not a release promise.
+
+| Phase | Acceptance criteria |
+| --- | --- |
+| 0 · Product | The specifications agree on one year, one vision, eight pillars, 64 commitments and four checklist periods. |
+| 1 · Foundation | A guest can inspect an example, enter a nonblank main vision, skip optional reflections, go back, review, confirm, resume after reload and delete. Editing invalidates confirmation. Warn when saving fails. No personal text leaves the browser. Test keyboard, 320px through desktop, production build and /api/health. |
+| 2 · Pillars | Save incomplete sets. Ask only missing questions relevant to the named pillar. Allow rename, reorder and rejection. Require eight distinct confirmed pillars to finish. |
+| 3 · Commitments | Preserve user text. Validate exactly eight approved items per pillar before publishing the full grid. Confirm timing and completion criteria. Review time conflicts. Test malformed responses, duplicates, cancellation, timeout and manual completion. |
+| 4 · Presentation | One model drives 81 cells, 3×3 detail views and accessible lists. Edits update both labels. Verify undo, mobile zoom and contrast. |
+| 5 · Continuity | Guests can export and restore versioned data without signing in. Optional accounts sync only after consent. Test isolation, conflict resolution, deletion and recovery. |
+| 6 · Execution | Verify all four periods, selected weekdays, weekly quotas, deadlines, undo, missed dates and year boundaries without duplicate credit. |
+| 7 · Review | Separate scheduled adherence from confirmed outcomes. Display by pillar and period. Schedule changes preserve historical records. |
+| 8 · Export | Check high-resolution PNG, PDF and printable checklists against edited plans, long text and actual page margins. |
+| 9 · Pilot | Verify privacy, CI, production smoke tests, pilot findings and rollback before public launch. |
+
+Use [product scope](product-vision.md), [interview](user-experience.md) and [schedule rules](execution.md) for decisions.
