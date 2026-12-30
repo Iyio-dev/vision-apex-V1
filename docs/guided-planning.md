@@ -1,6 +1,6 @@
 # Phase 5B · Guided planning for 2027
 
-After Phase 5 and before checklists, reduce the work of turning a vision into an approved plan. The user chooses what matters. AI can offer drafts and explain concerns. The user makes the decisions. This implementation covers 5B.1, [5B.2](user-experience.md#phase-5b2-acceptance), [5B.3](ai-intelligence.md#phase-5b3-plan-review) and [5B.4](ai-intelligence.md#phase-5b4-grid-generation). Bulk approval is next.
+After Phase 5 and before checklists, reduce the work of turning a vision into an approved plan. The user chooses what matters. AI can offer drafts and explain concerns. The user makes the decisions. This implementation covers 5B.1, [5B.2](user-experience.md#phase-5b2-acceptance), [5B.3](ai-intelligence.md#phase-5b3-plan-review), [5B.4](ai-intelligence.md#phase-5b4-grid-generation) and [5B.5](ai-intelligence.md#phase-5b5-review-and-replacement). Reliability checks are next.
 
 ## 5B.1 · Choose eight pillars
 
@@ -39,6 +39,10 @@ One consented action fills empty slots in up to eight pillar requests. Verify 64
 ## 5B.5 · Review the grid
 
 Offer edit, reject, replace, add manually and regenerate for a single item or pillar. Show changes before replacing existing work. Preserve confirmed and manually edited items unless explicitly selected for replacement. Review one pillar or the whole grid before explicit bulk approval. Surface duplicates, missing fields and workload conflicts before finalisation. All views share the same stable IDs. Publishing requires eight approved commitments per pillar.
+
+### 5B.5 acceptance checks
+
+Review the whole plan or a pillar. Validate every targeted slot before any approval. Show missing entries, duplicate titles, invalid dates, peak minutes and budget conflicts. Keep approval separate from the final workload acknowledgement. Allow manual editing, confirmed rejection and explicit regeneration selection. Preview old and new entries before applying. Cancellation, failed batches and unchecked entries preserve the originals. Replacements are drafts. Verify touch, keyboard, reload, backup compatibility and provider failure.
 
 ## 5B.6 · Reliability and pilot checks
 

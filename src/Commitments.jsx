@@ -1,3 +1,4 @@
+import { BulkReview } from "./BulkReview";
 import { GridGenerator } from "./GridGenerator";
 import { InputHint, PlanReview } from "./PlanReview";
 import React, { useState, useRef, useEffect } from "react";
@@ -315,13 +316,14 @@ export function Commitments({ draft, save, back, grid }) {
   const start = [today(plan.zone), "2027-01-01"].sort().at(-1);
   const change = (patch) => save({ ...draft, schedule: { ...plan, ...patch } });
   const [week, setWeek] = useState("");
+  const [reviewing, setReviewing] = useState(false);
   const [generating, setGenerating] = useState(false);
   const [ack, setAck] = useState(false);
   useEffect(() => {
     document.querySelector("h1")?.focus();
     window.scrollTo(0, 0);
     setAck(false);
-  }, [slot, plan.pillar, finished]);
+  }, [slot, plan.pillar, finished, reviewing]);
   const { weeks, count, unknown, peak, impossible } = workload(items, start);
   const validBudget = Number(plan.budget) > 0 && Number(plan.budget) <= 10080;
   const conflicts = weeks.filter(
@@ -336,7 +338,12 @@ export function Commitments({ draft, save, back, grid }) {
   const summary = (id) => slots(id).filter((k) => items[k]?.approved).length;
   return (
     <div className="pillars schedule">
-      {slot ? (
+      {reviewing ? (
+        <BulkReview
+          {...{ draft, plan, start, change, Editor }}
+          close={() => setReviewing(false)}
+        />
+      ) : slot ? (
         <Editor {...{ draft, pillar, plan, change, start }} />
       ) : pillar ? (
         <>
@@ -346,6 +353,9 @@ export function Commitments({ draft, save, back, grid }) {
             Choose eight routines, tasks or outcomes. Set a schedule for each
             one.
           </p>
+          <button className="text" onClick={() => setReviewing(true)}>
+            Review this pillar
+          </button>
           <ol>
             {slots(pillar.id).map((key, i) => {
               const x = items[key];
@@ -391,6 +401,11 @@ export function Commitments({ draft, save, back, grid }) {
               value={plan.budget}
               onChange={(budget) => settings({ budget })}
             />
+          )}
+          {!generating && Object.keys(items).length > 0 && (
+            <button className="text" onClick={() => setReviewing(true)}>
+              Review and approve commitments <ArrowRight size={18} />
+            </button>
           )}
           <GridGenerator
             {...{ draft, plan, start, change, grid }}

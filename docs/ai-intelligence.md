@@ -36,7 +36,7 @@ Run npm test, npm run build and node tests/review-browser.js with CHROMIUM_PATH 
 
 ## Phase 5B.4 grid generation
 
-After confirming pillars, choose Plan commitments. Enter an optional weekly budget and select **Generate my 2027 Vision Grid**. This is one explicit consent action for up to eight pillar requests. Manual entry remains available. Expand each pillar to inspect draft titles, timing and effort or open the draft grid. Confirm individual drafts in the existing editor. Bulk approvals and replacement of occupied entries belong to 5B.5.
+After confirming pillars, choose Plan commitments. Enter an optional weekly budget and select **Generate my 2027 Vision Grid**. This is one explicit consent action for up to eight pillar requests. Manual entry remains available. Expand each pillar to inspect draft titles, timing and effort or open the draft grid. Confirm individual drafts in the existing editor. For bulk approvals and replacement of occupied entries, see 5B.5 below.
 
 The client sends at most two concurrent POST /api/v1/generate requests. Each contains consent, the vision, one pillar ID, name and notes, vacant slots, existing nonblank titles, the 2027 start date and an optional time allowance. The server passes the count in place of IDs and slots. Other reflections, criteria, timezone and account details are excluded. Notes and existing titles may contain sensitive information. No calls on reload or editing.
 
@@ -47,3 +47,15 @@ The response carries version 1, the requested pillar and ordered slots, and exac
 Per pillar allow 40 KB input, 2,200 output tokens per attempt, 14 seconds per attempt, 44 seconds overall and 48 seconds in the browser. Use the existing provider chain and one bounded repair. Rate limits are 16 requests per client IP and 64 per process per minute. A proxy may share a client IP. Stop or leaving the screen cancels outstanding work. Completed batches use existing browser draft persistence. Retry or resume processes only vacancies. Backups and explicit sync include these drafts.
 
 Run npm test, npm run build and node tests/generation-browser.js with CHROMIUM_PATH set as needed. Verify provider quality, latency and quota on fictional inputs after deploying the same revision to Vercel and Render.
+
+## Phase 5B.5 review and replacement
+
+Choose **Review and approve commitments** from the overview, or **Review this pillar** in a pillar list. Change the scope between the full grid and a single pillar. Expand a group to inspect completion criteria, cues, frequency and effort. Edit or add manually with the existing commitment editor. Cancel discards pending edits. Rejecting a draft asks for confirmation before clearing its slot.
+
+Approval checks every slot in scope against the whole plan for duplicate titles, missing data and invalid timing. The estimate includes confirmed entries in the rest of the plan and valid selected drafts. Any missing slot, invalid draft, impossible fixed day or known weekly budget overrun blocks the batch. Confirmation marks the eligible drafts together and keeps existing approvals. Finish plan remains a separate step that requires all 64 approvals, a valid budget and a workload acknowledgement.
+
+Regenerate a single row, pillar or grid. A single row is selected directly. Wider scopes start with no selection. Choosing all includes any confirmed or manually edited work. Generate preview is an explicit consent action with the same providers, request limits and disclosures as grid generation. The optional replacing array contains up to one prior title per requested slot. Exclude these titles from existing and reject repetitions of either list. No approval or storage metadata goes to the provider.
+
+Preview compares the current and proposed items. Successful rows are checked for replacement and may be unchecked. Failed groups stay intact. The preview is temporary. Saving verifies selected slots again and converts only accepted replacements to unconfirmed drafts. Discarding, cancelling or leaving the preview keeps the existing plan. No provider calls are needed for approval.
+
+After npm run build, run node tests/bulk-browser.js with CHROMIUM_PATH set as needed. The browser suite uses fictional data and intercepted responses. Release the updated generation endpoint on Render with the frontend because regeneration sends an additional field.
