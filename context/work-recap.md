@@ -12,4 +12,6 @@
 
 2026-12-30 — PR #3 merged. Phase 4 adds interactive grids and list editing. Local build and 22 Node tests passed. Chromium guest flow and grid checks passed at 320, 375, 768 and 1280px. Grid tests include keyboard editing, undo, theme persistence, contrast and zoom with fictional data. No deployment or physical phone test.
 
-Next after Phase 4 review is [Phase 5](../docs/roadmap.md), guest backup and restore with optional private sync.
+2026-12-30 — Merged PR #4. Phase 5 adds local backups and opt-in private sync. Local build, 26 Node tests, two-context Chromium backup checks and guest/grid flows at 320, 375, 768 and 1280px passed. Tested temporary SQLite storage only. No production deployment or physical device verification.
+
+Next after Phase 5 review is [Phase 6](../docs/roadmap.md), the four checklists and history. Include history in file validation and sync with backward compatibility.

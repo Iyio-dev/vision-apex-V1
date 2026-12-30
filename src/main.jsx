@@ -1,3 +1,4 @@
+import { Continuity } from "./Continuity";
 import { VisionGrid } from "./VisionGrid";
 import { Commitments } from "./Commitments";
 import { reconcile } from "./schedule";
@@ -84,7 +85,7 @@ function Home({ start, has, confirmed }) {
             <ArrowRight />
           </button>
           <small>
-            <LockKeyhole size={15} /> No account needed · Optional AI assistance
+            <LockKeyhole size={15} /> Guest access · Optional cloud sync
           </small>
         </div>
         <Board />
@@ -124,6 +125,7 @@ function Home({ start, has, confirmed }) {
 function App() {
   const [initial] = useState(restore);
   const [draft, setDraft] = useState(initial.draft);
+  const lastSaved = useRef(initial.raw ?? null);
   const [blocked, setBlocked] = useState(initial.blocked);
   const [warning, setWarning] = useState("");
   const [planning, setPlanning] = useState(false);
@@ -156,7 +158,15 @@ function App() {
     setError(false);
     if (blocked) return;
     try {
-      localStorage.setItem(key, JSON.stringify(next));
+      if (localStorage.getItem(key) !== lastSaved.current) {
+        setWarning(
+          "This draft changed in another tab. Download your edits before reloading.",
+        );
+        return;
+      }
+      const raw = JSON.stringify(next);
+      localStorage.setItem(key, raw);
+      lastSaved.current = raw;
       setWarning("");
     } catch {
       setWarning(
@@ -164,10 +174,29 @@ function App() {
       );
     }
   }
+  function replace(next) {
+    try {
+      if (blocked || localStorage.getItem(key) !== lastSaved.current)
+        return "Storage changed. Download your edits and reload before restoring.";
+      const raw = JSON.stringify(next);
+      localStorage.setItem(key, raw);
+      lastSaved.current = raw;
+      setDraft(next);
+      setWarning("");
+      home();
+    } catch {
+      return "Restore failed. Check available browser storage. Your draft is unchanged.";
+    }
+  }
   function remove() {
     dialog.current.close();
     try {
+      if (!blocked && localStorage.getItem(key) !== lastSaved.current) {
+        setWarning("Draft changed in another tab. Reload before deleting.");
+        return;
+      }
       localStorage.removeItem(key);
+      lastSaved.current = null;
     } catch {
       setWarning("Browser storage is unavailable. Could not verify deletion.");
       return;
@@ -203,6 +232,7 @@ function App() {
             </span>
             Vision64
           </button>
+          <Continuity draft={draft} replace={replace} blocked={blocked} />
           {open ? (
             <button className="text" onClick={home}>
               Back to home
@@ -377,7 +407,7 @@ function App() {
                 {warning || blocked
                   ? "Saving unavailable"
                   : has
-                    ? "Saved in this browser only. Clearing site data erases your vision."
+                    ? "Saved in this browser. Use Backups to save a separate copy."
                     : "Your answers stay in this browser. Clearing site data erases them."}
               </p>
               {!blocked && has && reset}
@@ -387,7 +417,10 @@ function App() {
       </main>
       <dialog ref={dialog} aria-labelledby="delete-title">
         <h2 id="delete-title">Delete this vision?</h2>
-        <p>This permanently removes your answers from this browser.</p>
+        <p>
+          This removes the draft from this browser. Cloud and file backups are
+          separate.
+        </p>
         <div className="actions">
           <button className="text" onClick={() => dialog.current.close()}>
             Cancel
