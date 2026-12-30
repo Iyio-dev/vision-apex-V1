@@ -22,4 +22,6 @@
 
 2026-12-30 — PR #9 merged. Vercel reported success and Render marked the same revision live on release/vision64. Phase 5B.4 adds one-action generation, two concurrent pillar batches, cancellation, partial retry and a draft workload estimate. Local build and 46 Node tests passed. Chromium tests for guest planning, generation, review and grid passed at 320, 375, 768 and 1280px. Backup checks passed. [Mobile preview](../docs/phase-5b-4-mobile.png) uses fictional data. Generation used simulated provider responses, with no physical device or live generation verification.
 
-Next is 5B.5, explicit bulk review, regeneration and approval. Release the backend revision on Render alongside the frontend after merge.
+2026-12-30 — PR #10 merged. Vercel reported success and Render marked the matching release live. Phase 5B.5 adds scope-based approval, manual edits, draft rejection and opt-in replacement previews. Local build, 49 Node tests, guest, grid, generation and bulk review at four Chromium widths, plus backup checks passed. [Mobile comparison](../docs/phase-5b-5-mobile.png) uses fictional input. Mocked regeneration covered partial failure, discard and selective application. No physical device or live provider verification.
+
+Next is 5B.6, reliability and mobile checks. Update Render alongside Vercel after merge.

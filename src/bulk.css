@@ -1,0 +1,94 @@
+.bulk {
+  overflow-wrap: anywhere;
+}
+.bulk h3,
+.bulk .success {
+  margin: 18px 0 8px;
+}
+.bulk-summary,
+.bulk .replace-row,
+.bulk-row {
+  margin: 14px 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.bulk-summary {
+  background: #f6f2ff;
+}
+.bulk p {
+  margin: 6px 0;
+  font-weight: 450;
+  font-size: 0.94rem;
+}
+.bulk .meta {
+  font-size: 0.82rem;
+}
+.bulk-buttons,
+.bulk-footer {
+  display: flex;
+  align-items: center;
+  gap: 4px 16px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.bulk-footer {
+  position: sticky;
+  bottom: 0;
+  background: white;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.bulk-footer button {
+  width: 100%;
+  justify-content: center;
+}
+.bulk details {
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+.bulk summary {
+  padding: 16px 0;
+}
+.bulk-tag {
+  font-weight: 750;
+  font-size: 0.81rem;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 6px;
+}
+.bulk label.replace-row {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 12px;
+  cursor: pointer;
+}
+.bulk .replace-row input {
+  margin: 0;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+  padding: 0;
+}
+.bulk .replace-row:has(input:checked) {
+  background: #faf8ff;
+  border-color: var(--accent);
+}
+.replacement {
+  display: block;
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.bulk button {
+  scroll-margin-bottom: 90px;
+}
+.bulk .row-line {
+  display: block;
+  margin-top: 5px;
+  font-weight: 450;
+}
+.bulk .primary {
+  max-width: 100%;
+  white-space: normal;
+}

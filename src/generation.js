@@ -101,15 +101,23 @@ export async function generateGrid({
   signal,
   progress,
   send = requestBatch,
+  replaceKeys,
 }) {
-  const queue = draft.pillars.items.filter(
-    (p) => vacancies(plan.items, p.id).length,
-  );
+  const targets = (id) =>
+    replaceKeys
+      ? slots(id).filter((k) => replaceKeys.includes(k) && plan.items[k])
+      : vacancies(plan.items, id);
+  const queue = draft.pillars.items.filter((p) => targets(p.id).length);
+  const retained = replaceKeys
+    ? Object.fromEntries(
+        Object.entries(plan.items).filter(([k]) => !replaceKeys.includes(k)),
+      )
+    : plan.items;
   let items = plan.items;
   const budget = Number(plan.budget);
   const available =
     Number.isInteger(budget) && budget > 0 && budget <= 10080
-      ? Math.max(0, budget - gridEstimate(items, start).peak)
+      ? Math.max(0, budget - gridEstimate(retained, start).peak)
       : null;
   const share =
     available === null || !queue.length
@@ -118,7 +126,12 @@ export async function generateGrid({
   async function worker() {
     while (queue.length && !signal.aborted) {
       const pillar = queue.shift();
-      const open = vacancies(items, pillar.id);
+      const open = targets(pillar.id);
+      const excluded = replaceKeys
+        ? Object.fromEntries(
+            Object.entries(items).filter(([k]) => !open.includes(k)),
+          )
+        : items;
       progress(pillar.id, "working");
       let updated;
       try {
@@ -130,7 +143,14 @@ export async function generateGrid({
             pillar: pillar.title,
             notes: pillar.detail,
             slots: open,
-            existing: titles(items),
+            existing: titles(excluded),
+            ...(replaceKeys
+              ? {
+                  replacing: open
+                    .map((k) => items[k].text.trim())
+                    .filter(Boolean),
+                }
+              : {}),
             start,
             weeklyMinutes: share,
           },
@@ -142,14 +162,18 @@ export async function generateGrid({
           batch.pillarId !== pillar.id ||
           !Array.isArray(batch.slots) ||
           batch.slots.length !== open.length ||
-          open.some((k, i) => batch.slots[i] !== k || items[k])
+          open.some(
+            (k, i) => batch.slots[i] !== k || items[k] !== plan.items[k],
+          )
         )
           throw Error("Stale batch");
         // Check again against any other pillar that finished during this request.
         const drafts = parseBatch(
           batch.items,
           open.length,
-          titles(items),
+          replaceKeys
+            ? [...titles(items), ...titles(plan.items)]
+            : titles(items),
           start,
         );
         updated = { ...items };

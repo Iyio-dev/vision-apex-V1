@@ -17,3 +17,5 @@ Phase 5B.2 adds optional local follow-ups for every preset and custom titles. Se
 Phase 5B.3 adds local hints and an optional [AI plan review](../docs/ai-intelligence.md#phase-5b3-plan-review) on the pillar and commitment overviews. Preview, edit or keep the original. Moving an action requires an explicit destination with room for a draft.
 
 Phase 5B.4 adds [one-action grid generation](../docs/ai-intelligence.md#phase-5b4-grid-generation) in Plan commitments. Each completed pillar adds only missing AI drafts, with progress, stop, retry and a provisional workload preview. No automatic approvals. Existing manual entry and single suggestions remain available.
+
+Phase 5B.5 adds [bulk approval and regeneration](../docs/ai-intelligence.md#phase-5b5-review-and-replacement) from the commitment overview and individual pillar lists. Review one pillar or the full grid before approval. Replacements require selection, preview and explicit save. The final workload check still applies.
