@@ -1,6 +1,6 @@
 # Vision64 by APEX
 
-A guest-first annual planner for 2027. Guests can confirm a vision, choose eight personal pillars and schedule 64 commitments. Checklists, sync and exports are [planned](context/proposed-features.md).
+A guest-first annual planner for 2027. Guests can confirm a vision, choose eight personal pillars and schedule 64 commitments. Checklists and printable exports are [planned](context/proposed-features.md).
 
 Use Node 24 and npm. Run `npm ci`, then `npm run dev` for the frontend. Run `npm run build` and `npm start` to serve the built site and GET /api/health on PORT (default 3000). Drafts stay in the current browser and origin. Clearing site storage removes them.
 
@@ -21,3 +21,13 @@ After confirming the eight pillars, select **Open vision grid** from your vision
 [Full grid example](docs/phase-4-desktop.png) · [Phone overview](docs/phase-4-mobile.png)
 
 Run `npm run test:grid` after the build using the same Chromium setup as the guest flow.
+
+## Phase 5
+
+Open **Backups** to download a private JSON file or preview a file before restoring. Backups contain the plan in plain text. Keep them in a safe place. [Mobile preview](docs/phase-5-mobile.png)
+
+For optional cross-device sync, configure VISION64_DB_PATH as an absolute SQLite filename on a dedicated persistent volume outside this repository. Use one Node 24 server with the frontend and API under the same HTTPS origin. For local development, create a private directory outside the checkout, supply the path in .env and run `node --env-file=.env server/index.js` after building. Without it, guest backups and planning still work.
+
+Choose **Open cloud sync** and create a username and password. Store the one-time recovery code separately. Upload explicitly, then sign in on a second device and preview the cloud copy before restoring. Changes do not sync automatically. Sign out and delete the local draft separately on shared devices.
+
+Run `npm run test:backup` after the build. See [backup and account design](docs/continuity.md) for limits and recovery behaviour.

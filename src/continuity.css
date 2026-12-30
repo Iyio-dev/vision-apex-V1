@@ -1,0 +1,126 @@
+.backup-trigger,
+.backup-title button {
+  color: var(--accent);
+  padding: 0 8px;
+}
+.backup-trigger {
+  margin-left: auto;
+  margin-right: 16px;
+}
+.continuity {
+  padding: clamp(18px, 4vw, 32px);
+  max-height: 90dvh;
+  width: min(94%, 540px);
+  overflow-wrap: anywhere;
+}
+.backup-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+.backup-title h2 {
+  font-size: clamp(1.7rem, 4vw, 2.25rem);
+}
+.continuity fieldset {
+  min-width: 0;
+}
+.continuity p {
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+.continuity .primary,
+.continuity h3,
+.continuity label {
+  margin-top: 16px;
+}
+.continuity .pick {
+  display: flex;
+  position: relative;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--accent);
+  border-radius: 12px;
+  padding: 15px;
+  color: var(--accent);
+  overflow: hidden;
+}
+.pick:focus-within {
+  outline: 3px solid var(--accent);
+}
+.pick input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+}
+.continuity label {
+  display: block;
+  font-weight: 700;
+}
+.continuity input:not([type="file"]) {
+  width: 100%;
+  border: 1px solid #a799c1;
+  border-radius: 10px;
+  padding: 11px;
+  margin-top: 5px;
+}
+.continuity article {
+  margin-top: 14px;
+  padding: 16px;
+  background: #f5f2fa;
+  border-radius: 14px;
+}
+.continuity article h3 {
+  margin: 0;
+}
+.continuity details {
+  margin-top: 10px;
+}
+.continuity summary {
+  color: var(--accent);
+  cursor: pointer;
+}
+.continuity small {
+  margin-top: 6px;
+}
+.continuity hr {
+  border-color: var(--line);
+  margin: 20px 0 6px;
+}
+.continuity button:disabled {
+  opacity: 0.5;
+}
+.continuity [role="status"]:not(:empty) {
+  margin: 15px 0 0;
+  padding: 12px;
+  background: #eeeaff;
+  border-radius: 12px;
+  color: #392976;
+}
+@media (max-width: 520px) {
+  nav {
+    gap: 5px;
+  }
+  .backup-trigger {
+    margin-right: 0;
+    font-size: 0.8rem;
+    padding: 0 4px;
+  }
+  .backup-trigger svg {
+    display: none;
+  }
+  nav .text,
+  nav a {
+    font-size: 0.76rem;
+  }
+  nav .brand {
+    font-size: 1.04rem;
+    gap: 4px;
+  }
+  nav .logo {
+    width: 22px;
+  }
+}

@@ -1,5 +1,5 @@
-import { validSchedule } from "./schedule.js";
-import { newPlan, validPlan } from "./pillars.js";
+import { validate } from "./backup.js";
+import { newPlan } from "./pillars.js";
 export const key = "vision64.2027.v1";
 export const prompts = [
   [
@@ -37,23 +37,7 @@ export function restore() {
   try {
     const raw = localStorage.getItem(key);
     if (raw === null) return { draft: blank() };
-    const d = JSON.parse(raw);
-    if (d.pillars === undefined) d.pillars = newPlan();
-    if (d.schedule !== undefined && !validSchedule(d.schedule)) throw Error();
-    if (!validPlan(d.pillars)) throw Error();
-    if (
-      !Array.isArray(d.answers) ||
-      d.answers.length !== prompts.length ||
-      !d.answers.every((a) => typeof a === "string" && a.length <= 400) ||
-      !Number.isInteger(d.step) ||
-      d.step < 0 ||
-      d.step > prompts.length ||
-      typeof d.confirmed !== "boolean" ||
-      ((d.confirmed || d.step > 0) && !validVision(d.answers[0])) ||
-      (d.confirmed && d.step !== prompts.length)
-    )
-      throw Error();
-    return { draft: d };
+    return { draft: validate(JSON.parse(raw)), raw };
   } catch {
     return { draft: blank(), blocked: true };
   }
