@@ -1,6 +1,6 @@
 # Vision64 by APEX
 
-A guest-first annual planner for 2027. Phase 1 covers the central vision only. Pillars, habits, checklists, sync and exports are [planned](context/proposed-features.md).
+A guest-first annual planner for 2027. Guests can confirm a vision and choose eight personal pillars. Habits, checklists, sync and exports are [planned](context/proposed-features.md).
 
 Use Node 24 and npm. Run `npm ci`, then `npm run dev` for the frontend. Run `npm run build` and `npm start` to serve the built site and GET /api/health on PORT (default 3000). Drafts stay in the current browser and origin. Clearing site storage removes them.
 

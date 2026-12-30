@@ -11,5 +11,5 @@
 8. PNG and PDF grids, printable checklists and annual plan.
 9. Minimal analytics, pilot, release verification and deployment.
 
-Next after Phase 1 review is Phase 2. See [acceptance criteria](../docs/roadmap.md).
+Next after Phase 2 review is Phase 3. See [acceptance criteria](../docs/roadmap.md).
 Defer calendar view, social features, payments, coaching, native apps and shared SSO.
