@@ -1,6 +1,9 @@
 # Vision64 by APEX
-One vision. Eight pillars. Sixty-four actions.
 
-Guest-first web app transforming personal ambitions into editable 9×9 goal charts with PNG and PDF export. Working name pending confirmation. Independent product in the APEX ecosystem.
+A guest-first annual planner for 2027. Phase 1 covers the central vision only. Pillars, habits, checklists, sync and exports are [planned](context/proposed-features.md).
 
-Phase 0: documentation only. Start with [AGENTS.md](AGENTS.md) and the four [context files](context/). Detailed specifications live in [docs/](docs/), to be read selectively.
+Use Node 24 and npm. Run `npm ci`, then `npm run dev` for the frontend. Run `npm run build` and `npm start` to serve the built site and GET /api/health on PORT (default 3000). Drafts stay in the current browser and origin. Clearing site storage removes them.
+
+Run `npm test` for unit and endpoint checks. After building, run `npm run test:browser` with Chromium installed at /usr/bin/chromium or set CHROMIUM_PATH.
+
+Contributors start with [AGENTS.md](AGENTS.md) and [context](context/). See the [roadmap](docs/roadmap.md).

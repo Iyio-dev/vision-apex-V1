@@ -1,2 +1,9 @@
-# User experience
-Flow: landing → short questionnaire → optional clarification → generation → edit → export. Show progress, back navigation and draft recovery. Allow manual start and example preview. Questionnaire asks ambition, horizon, life areas, concrete outcomes, barriers, available time, current situation and desired habits; optional answers can be skipped. User chooses or edits pillars rather than being forced into preset life categories. Responsive 320px+; keyboard navigation, labels, focus, contrast, reduced motion and accessible errors. APEX brand endorsement with independent product identity; theme presets and light/dark UI. Export CTA prominent. No account gate. Explain AI suggestions are editable and not guarantees. Never require sensitive details.
+# Annual interview
+
+1. Show a clearly labelled fictional example. Ask “What is your main vision for 2027?” Optional reflections cover personal meaning, the person they want to become and what to change from 2026. Preserve wording. Review, edit and explicitly confirm. This is the Phase 1 stopping point.
+2. Invite eight pillars that support that vision. Leave slots empty until chosen. Offer examples on request only. Save progress without forcing all eight in one sitting.
+3. Ask about one pillar at a time. For a stated exam target ask about subjects, difficult areas and available study time. For a business ask about current reach and customer needs. For faith ask which practices matter to the person. Never assume beliefs or ask again for supplied details.
+4. Invite habits in their own words. Allow optional suggestions, edits and rejection. Confirm frequency, cue, time budget and what counts as done. Show the combined week before accepting. Allow unresolved items to stay in draft.
+5. Open the annual chart or one pillar at a time. Returning users see today's items and can switch periods, review outcomes, revise and export.
+
+Mobile from 320px, keyboard operation, visible focus, reduced motion, labelled inputs, accessible errors and back navigation throughout. Explain local storage, external processing and backup limits before use.
