@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { emptyPillar, followUp, problem, ready, move } from "./pillars";
 
-export function Pillars({ draft, save, back, home }) {
+export function Pillars({ draft, save, back, startSchedule }) {
   const plan = draft.pillars;
   const { items, active, finished } = plan;
   const index = items.findIndex((p) => p.id === active);
@@ -117,7 +117,10 @@ export function Pillars({ draft, save, back, home }) {
             </button>
           ) : (
             <div className="actions">
-              <p>Remove this pillar and its notes?</p>
+              <p>
+                Remove this pillar and its notes? Any commitments stay in this
+                slot as drafts.
+              </p>
               <button type="button" onClick={() => setRemove(false)}>
                 Cancel
               </button>
@@ -203,7 +206,7 @@ export function Pillars({ draft, save, back, home }) {
       </ol>
       {finished && (
         <p className="success">
-          <Check /> All eight pillars confirmed. Habit planning is coming next.
+          <Check /> All eight pillars confirmed.
         </p>
       )}
       <div className="actions">
@@ -212,8 +215,8 @@ export function Pillars({ draft, save, back, home }) {
           View vision
         </button>
         {finished ? (
-          <button className="primary" onClick={home}>
-            Done <Check />
+          <button className="primary" onClick={startSchedule}>
+            Plan commitments <ArrowRight />
           </button>
         ) : (
           <button

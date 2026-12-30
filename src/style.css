@@ -439,3 +439,66 @@ dialog::backdrop {
 .pillars .success {
   margin-top: 16px;
 }
+.schedule {
+  overflow-wrap: anywhere;
+}
+.schedule h2,
+.schedule ol,
+.schedule fieldset,
+.schedule form > p {
+  margin-top: 18px;
+}
+.schedule select {
+  width: 100%;
+  padding: 12px 8px;
+  margin-top: 8px;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #a799c1;
+}
+.schedule label {
+  min-width: 0;
+}
+.schedule .pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.days {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.days button {
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  min-width: 44px;
+  justify-content: center;
+}
+.days button[aria-pressed="true"] {
+  background: var(--accent);
+  color: white;
+}
+.schedule .ack {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.schedule .ack input {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+}
+.schedule [role="alert"] {
+  color: #983128;
+}
+.schedule input {
+  min-width: 0;
+  max-width: 100%;
+}
+.schedule label + p {
+  margin-top: 12px;
+}

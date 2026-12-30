@@ -14,7 +14,14 @@ try {
     page.setDefaultTimeout(4000);
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
+    let allowSuggestion = false;
     page.on("request", (r) => {
+      if (
+        allowSuggestion &&
+        r.url() === url + "/api/v1/suggest" &&
+        r.method() === "POST"
+      )
+        return;
       if (
         !r.url().startsWith(url + "/") ||
         r.method() !== "GET" ||
@@ -30,6 +37,7 @@ try {
           () => document.documentElement.scrollWidth <= innerWidth,
         ),
       );
+    await page.clock.setFixedTime(new Date("2027-01-01T00:00:00Z"));
     await page.goto(url);
     await page.evaluate(() => document.fonts.ready);
     await fits();
@@ -116,6 +124,93 @@ try {
         path: "/tmp/pillars" + width + ".png",
         fullPage: true,
       });
+    await click("Plan commitments");
+    await fits();
+    const rows = page.locator(".schedule .slot");
+    await rows.first().click();
+    await rows.first().click();
+    if (width === 320) {
+      allowSuggestion = true;
+      await page.route("**/api/v1/suggest", (route) =>
+        route.fulfill({
+          json: {
+            version: 1,
+            slot: "2-1",
+            item: {
+              text: "Shared walk",
+              criterion: "One walk",
+              kind: "Routine",
+              period: "Daily",
+              cue: "After dinner",
+            },
+          },
+        }),
+      );
+      await page.locator(".schedule summary").click();
+      await click("Share these details and suggest");
+      await click("Reject");
+      await click("Share these details and suggest");
+      await click("Use as draft");
+      allowSuggestion = false;
+      assert.equal(
+        await page.evaluate(
+          (k) =>
+            JSON.parse(localStorage.getItem(k)).schedule.items["2-1"].approved,
+          key,
+        ),
+        false,
+      );
+      await click("Clear commitment");
+      await click("Remove commitment");
+      await rows.first().click();
+    }
+    await click("Confirm commitment");
+    await page.getByRole("alert").waitFor();
+    await page
+      .getByLabel("Commitment", { exact: true })
+      .fill("Fictional family walk");
+    await page.getByLabel("What counts as done?").fill("One walk");
+    await page.getByLabel("Frequency").selectOption("Weekly");
+    await click("Mon");
+    await click("Sat");
+    await page.getByLabel(/Minutes each/).fill("45");
+    await fits();
+    await page.reload();
+    await click("View my vision");
+    await click("View pillars");
+    await click("Plan commitments");
+    assert.equal(
+      await page.getByLabel("Commitment", { exact: true }).inputValue(),
+      "Fictional family walk",
+    );
+    await click("Confirm commitment");
+    await click("All commitments");
+    await page.getByLabel(/Available minutes/).fill("30");
+    await page.getByRole("alert").waitFor();
+    await page.getByLabel(/Available minutes/).fill("900");
+    assert.ok(await button("Finish plan").isDisabled());
+    if (width === 375) {
+      await page.getByLabel(/Available minutes/).blur();
+      if (process.env.SNAPSHOTS)
+        await page.screenshot({ path: "/tmp/schedule375.png", fullPage: true });
+      for (let p = 0; p < 8; p++) {
+        await rows.nth(p).click();
+        for (let i = p === 0 ? 1 : 0; i < 8; i++) {
+          await rows.nth(i).click();
+          await page
+            .getByLabel("Commitment", { exact: true })
+            .fill("Practice " + p + "-" + i);
+          await page.getByLabel("What counts as done?").fill("One exercise");
+          await page.getByLabel(/Minutes each/).fill("1");
+          await click("Confirm commitment");
+        }
+        await click("All commitments");
+      }
+      await page.getByRole("checkbox").check();
+      await click("Finish plan");
+      await page.getByText("64 commitments confirmed").waitFor();
+    }
+    await click("Back to pillars");
     await click("View vision");
     await page
       .getByRole("button", { name: /^Edit / })

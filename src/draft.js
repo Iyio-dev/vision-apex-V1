@@ -1,3 +1,4 @@
+import { validSchedule } from "./schedule.js";
 import { newPlan, validPlan } from "./pillars.js";
 export const key = "vision64.2027.v1";
 export const prompts = [
@@ -38,6 +39,7 @@ export function restore() {
     if (raw === null) return { draft: blank() };
     const d = JSON.parse(raw);
     if (d.pillars === undefined) d.pillars = newPlan();
+    if (d.schedule !== undefined && !validSchedule(d.schedule)) throw Error();
     if (!validPlan(d.pillars)) throw Error();
     if (
       !Array.isArray(d.answers) ||

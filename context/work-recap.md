@@ -6,4 +6,6 @@
 
 2026-12-30 — Merged PR #1. Phase 2 adds user-led pillar discovery. Local production build and six Node tests passed, including legacy draft loading. Headless Chromium passed at 320, 375, 768 and 1280px including resume, duplicate rejection, clearing, reordering, renaming, confirmation and deletion. No physical device or production verification.
 
-Next after Phase 2 review is [Phase 3](../docs/roadmap.md), commitments and scheduling.
+2026-12-30 — PR #2 merged. Phase 3 adds scheduled commitments and optional suggestions. Build, 14 Node tests and Chromium at 320, 375, 768 and 1280px passed. All 64 manual approvals tested at 375px. AI adapter and UI tests used mocks. No dedicated provider configured, physical device test or deployment.
+
+Next after Phase 3 review is [Phase 4](../docs/roadmap.md), editable grids and lists. Use pillar IDs and slot keys from src/schedule.js.
