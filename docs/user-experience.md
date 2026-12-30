@@ -7,3 +7,9 @@
 5. Open the annual chart or one pillar at a time. Returning users see today's items and can switch periods, review outcomes, revise and export.
 
 Mobile from 320px, keyboard operation, visible focus, reduced motion, labelled inputs, accessible errors and back navigation throughout. Explain local storage, external processing and backup limits before use.
+
+## Phase 2 behaviour
+
+From a confirmed vision choose “Choose my pillars”. Blank slots have stable IDs. Examples appear in the inspiration disclosure and never populate a slot. Show one optional question based on the title and earlier vision responses. Local keyword matching can miss nuances, so the user may skip it or write their own notes. Existing notes remain editable. No provider call is required.
+
+Drafts may contain duplicates during editing. Check names after Unicode normalisation, case folding to lowercase and collapsing whitespace. Reject duplicates on confirmation. Editing clears that item's approval. Moving a pillar preserves its notes and approval. Clearing requires confirmation. Finish only with eight distinct approved names. Returning guests open their vision and resume the last pillar or review the completed list.

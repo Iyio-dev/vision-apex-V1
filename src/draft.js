@@ -1,3 +1,4 @@
+import { newPlan, validPlan } from "./pillars.js";
 export const key = "vision64.2027.v1";
 export const prompts = [
   [
@@ -18,6 +19,7 @@ export const prompts = [
   ],
 ];
 export const blank = () => ({
+  pillars: newPlan(),
   answers: prompts.map(() => ""),
   step: 0,
   confirmed: false,
@@ -35,6 +37,8 @@ export function restore() {
     const raw = localStorage.getItem(key);
     if (raw === null) return { draft: blank() };
     const d = JSON.parse(raw);
+    if (d.pillars === undefined) d.pillars = newPlan();
+    if (!validPlan(d.pillars)) throw Error();
     if (
       !Array.isArray(d.answers) ||
       d.answers.length !== prompts.length ||

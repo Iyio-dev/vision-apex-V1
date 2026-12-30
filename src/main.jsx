@@ -1,3 +1,4 @@
+import { Pillars } from "./Pillars";
 import React, { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -98,7 +99,7 @@ function Home({ start, has, confirmed }) {
             [
               Grid3X3,
               "Choose eight pillars",
-              "Define eight areas of your life and eight commitments for each.",
+              "Name, organise and confirm the areas that support your vision.",
             ],
             [
               CalendarCheck,
@@ -110,7 +111,7 @@ function Home({ start, has, confirmed }) {
               <Icon />
               <h3>{title}</h3>
               <p>{copy}</p>
-              {i > 0 && <span>Coming soon</span>}
+              {i > 1 && <span>Coming soon</span>}
             </article>
           ))}
         </div>
@@ -123,6 +124,7 @@ function App() {
   const [draft, setDraft] = useState(initial.draft);
   const [blocked, setBlocked] = useState(initial.blocked);
   const [warning, setWarning] = useState("");
+  const [planning, setPlanning] = useState(false);
   const [open, setOpen] = useState(false);
   const [error, setError] = useState(false);
   const dialog = useRef(null);
@@ -131,6 +133,7 @@ function App() {
   const has = answers.some(Boolean),
     review = step === prompts.length;
   const home = () => {
+    setPlanning(false);
     setOpen(false);
     setError(false);
     window.scrollTo(0, 0);
@@ -140,7 +143,7 @@ function App() {
       document.querySelector("h1")?.focus();
       window.scrollTo(0, 0);
     }
-  }, [open, step, confirmed]);
+  }, [open, step, confirmed, planning]);
   function save(next) {
     setDraft(next);
     setError(false);
@@ -214,108 +217,131 @@ function App() {
           <Home start={() => setOpen(true)} has={has} confirmed={confirmed} />
         ) : (
           <section className="editor">
-            <p className="eyebrow">2027 / YOUR VISION</p>
-            {!review ? (
-              <form onSubmit={advance}>
-                <div className="track">
-                  {prompts.map((_, i) => (
-                    <i key={i} className={step >= i ? "active" : ""} />
-                  ))}
-                </div>
-                <p className="meta">
-                  Question {step + 1} of 4 · {step ? "Optional" : "Required"}
-                </p>
-                <h1 tabIndex={-1} id="question">
-                  {prompts[step][0]}
-                </h1>
-                <p id="hint">{prompts[step][1]}</p>
-                <textarea
-                  ref={input}
-                  aria-labelledby="question"
-                  aria-describedby={error ? "hint error" : "hint"}
-                  aria-required={!step}
-                  aria-invalid={error}
-                  rows="4"
-                  maxLength={400}
-                  value={answers[step]}
-                  placeholder="Write in your own words…"
-                  onChange={(e) => save(edit(draft, step, e.target.value))}
-                />
-                {error && (
-                  <p id="error" role="alert">
-                    Enter your main vision to continue.
-                  </p>
-                )}
-                <p className="count">{answers[step].length}/400</p>
-                <div className="actions">
-                  <button
-                    type="button"
-                    className="text"
-                    onClick={() =>
-                      step ? save({ ...draft, step: step - 1 }) : home()
-                    }
-                  >
-                    <ArrowLeft /> Back
-                  </button>
-                  <button className="primary">
-                    {step && !answers[step].trim()
-                      ? "Skip"
-                      : step === 3
-                        ? "Review"
-                        : "Continue"}{" "}
-                    <ArrowRight />
-                  </button>
-                </div>
-              </form>
+            {planning ? (
+              <Pillars
+                draft={draft}
+                save={save}
+                back={() => setPlanning(false)}
+                home={home}
+              />
             ) : (
               <>
-                <h1 tabIndex={-1}>
-                  {confirmed ? "Your 2027 vision" : "Review your vision"}
-                </h1>
-                {confirmed && (
-                  <p className="success">
-                    <Check /> Vision confirmed. Pillar planning is coming next.
-                  </p>
-                )}
-                {prompts.map(([title], i) => (
-                  <div className="answer" key={title}>
-                    <div className="flex items-center justify-between gap-2">
-                      <h3>{title}</h3>
-                      <button
-                        className="text"
-                        aria-label={"Edit " + title}
-                        onClick={() =>
-                          save({ ...draft, step: i, confirmed: false })
-                        }
-                      >
-                        <Pencil size={15} /> Edit
-                      </button>
+                {" "}
+                <p className="eyebrow">2027 / YOUR VISION</p>
+                {!review ? (
+                  <form onSubmit={advance}>
+                    <div className="track">
+                      {prompts.map((_, i) => (
+                        <i key={i} className={step >= i ? "active" : ""} />
+                      ))}
                     </div>
-                    <p>{answers[i].trim() || "Skipped"}</p>
-                  </div>
-                ))}
-                <div className="actions">
-                  {confirmed ? (
-                    <button className="primary" onClick={home}>
-                      Done <Check />
-                    </button>
-                  ) : (
-                    <>
+                    <p className="meta">
+                      Question {step + 1} of 4 ·{" "}
+                      {step ? "Optional" : "Required"}
+                    </p>
+                    <h1 tabIndex={-1} id="question">
+                      {prompts[step][0]}
+                    </h1>
+                    <p id="hint">{prompts[step][1]}</p>
+                    <textarea
+                      ref={input}
+                      aria-labelledby="question"
+                      aria-describedby={error ? "hint error" : "hint"}
+                      aria-required={!step}
+                      aria-invalid={error}
+                      rows="4"
+                      maxLength={400}
+                      value={answers[step]}
+                      placeholder="Write in your own words…"
+                      onChange={(e) => save(edit(draft, step, e.target.value))}
+                    />
+                    {error && (
+                      <p id="error" role="alert">
+                        Enter your main vision to continue.
+                      </p>
+                    )}
+                    <p className="count">{answers[step].length}/400</p>
+                    <div className="actions">
                       <button
+                        type="button"
                         className="text"
-                        onClick={() => save({ ...draft, step: 3 })}
+                        onClick={() =>
+                          step ? save({ ...draft, step: step - 1 }) : home()
+                        }
                       >
                         <ArrowLeft /> Back
                       </button>
-                      <button
-                        className="primary"
-                        onClick={() => save({ ...draft, confirmed: true })}
-                      >
-                        Confirm vision <Check />
+                      <button className="primary">
+                        {step && !answers[step].trim()
+                          ? "Skip"
+                          : step === 3
+                            ? "Review"
+                            : "Continue"}{" "}
+                        <ArrowRight />
                       </button>
-                    </>
-                  )}
-                </div>
+                    </div>
+                  </form>
+                ) : (
+                  <>
+                    <h1 tabIndex={-1}>
+                      {confirmed ? "Your 2027 vision" : "Review your vision"}
+                    </h1>
+                    {confirmed && (
+                      <p className="success">
+                        <Check /> Vision confirmed.
+                      </p>
+                    )}
+                    {prompts.map(([title], i) => (
+                      <div className="answer" key={title}>
+                        <div className="flex items-center justify-between gap-2">
+                          <h3>{title}</h3>
+                          <button
+                            className="text"
+                            aria-label={"Edit " + title}
+                            onClick={() =>
+                              save({ ...draft, step: i, confirmed: false })
+                            }
+                          >
+                            <Pencil size={15} /> Edit
+                          </button>
+                        </div>
+                        <p>{answers[i].trim() || "Skipped"}</p>
+                      </div>
+                    ))}
+                    <div className="actions">
+                      {confirmed ? (
+                        <button
+                          className="primary"
+                          onClick={() => setPlanning(true)}
+                        >
+                          {draft.pillars.finished
+                            ? "View pillars"
+                            : draft.pillars.items.some(
+                                  (p) => p.title || p.detail,
+                                )
+                              ? "Resume pillars"
+                              : "Choose my pillars"}{" "}
+                          <ArrowRight />
+                        </button>
+                      ) : (
+                        <>
+                          <button
+                            className="text"
+                            onClick={() => save({ ...draft, step: 3 })}
+                          >
+                            <ArrowLeft /> Back
+                          </button>
+                          <button
+                            className="primary"
+                            onClick={() => save({ ...draft, confirmed: true })}
+                          >
+                            Confirm vision <Check />
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  </>
+                )}
               </>
             )}
             <footer>

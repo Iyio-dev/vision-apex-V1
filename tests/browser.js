@@ -60,6 +60,63 @@ try {
     await page.reload();
     await click("View my vision");
     await page.getByText(/Vision confirmed/).waitFor();
+    await click("Choose my pillars");
+    const slot = (i) =>
+      page.getByRole("button", { name: new RegExp("^Pillar " + i + ":") });
+    const title = page.locator("#pillar");
+    assert.ok(await button("Finish pillars").isDisabled());
+    await slot(1).click();
+    await click("Confirm pillar");
+    await page.getByRole("alert").waitFor();
+    await title.fill("Education");
+    await page.getByText(/Which subject/).waitFor();
+    await field.fill("Fictional study notes");
+    await page.reload();
+    await click("View my vision");
+    await click("Resume pillars");
+    assert.equal(await field.inputValue(), "Fictional study notes");
+    await click("Confirm pillar");
+    await slot(2).click();
+    await title.fill(" education ");
+    await click("Confirm pillar");
+    await page.getByText(/already exists/).waitFor();
+    await click("Clear pillar");
+    await click("Remove pillar");
+    for (const [i, label] of [
+      "Family",
+      "Fitness",
+      "Music",
+      "Business",
+      "Faith",
+      "Community",
+      "Travel",
+    ].entries()) {
+      await slot(i + 2).click();
+      await title.fill(label);
+      await click("Confirm pillar");
+    }
+    await click("Move Education down");
+    assert.match(await slot(2).innerText(), /Education/);
+    await slot(2).click();
+    assert.equal(await field.inputValue(), "Fictional study notes");
+    await title.fill("Learning");
+    await click("Back to pillars");
+    assert.ok(await button("Finish pillars").isDisabled());
+    await slot(2).click();
+    await click("Confirm pillar");
+    await fits();
+    await click("Finish pillars");
+    await page.reload();
+    await click("View my vision");
+    await click("View pillars");
+    await page.getByText(/All eight pillars confirmed/).waitFor();
+    await fits();
+    if (process.env.SNAPSHOTS)
+      await page.screenshot({
+        path: "/tmp/pillars" + width + ".png",
+        fullPage: true,
+      });
+    await click("View vision");
     await page
       .getByRole("button", { name: /^Edit / })
       .first()
