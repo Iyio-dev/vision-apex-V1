@@ -22,6 +22,14 @@ OpenRouter requests explicitly exclude OpenAI and Azure. Skip services without c
 
 Per request allow up to three adapters and one shared repair, 280 output tokens per attempt, 4.5 seconds per call and 19 seconds overall. Cap requests at 12 per IP and 60 per process per minute. Use a shared limiter, verified proxy setup and provider spending controls before scaling. No semantic safety guarantee follows from structural validation. Review live outputs on nonpersonal fixtures before launch.
 
-## Planned Phase 5B changes
+## Phase 5B.3 plan review
 
-[Guided planning](guided-planning.md) adds opt-in semantic review and per-pillar generation in later increments. The single-slot limits above apply only to the existing endpoint. Define and test separate batch budgets before rollout. Pillar selection and built-in questions stay local.
+The pillar summary and commitment overview offer local checks plus an optional AI review. English rules can flag placeholders, vague wording, near matches and actions entered as pillar names. These hints can be wrong. Exact duplicate names and empty required values still fail local confirmation.
+
+A single explicit Share and review my plan action calls POST /api/v1/review with consent, the central vision, eight pillar IDs, titles and notes, and up to 64 nonblank titles with slot IDs. Other reflections, criteria, time zone, schedule fields and credentials stay out of the payload. Notes can contain time preferences or sensitive information. Review results are transient. No automatic recheck sends data.
+
+The existing provider order applies. The review route limits requests to 40 KB, four per client IP and twenty per server process per minute. Allow 1,200 output tokens and eight seconds per attempt, one shared validation repair, a 26-second total server deadline and a 29-second client timeout. Proxy IPs may share a limit. Return version 1 and up to six distinct flags with a target, reason and suggested wording. Validate targets against supplied fields and reject malformed responses. A clean response does not guarantee every issue was detected.
+
+Use suggestion opens a preview. Edit allows custom wording. Keep original dismisses feedback for this review. Save correction checks required text, uniqueness and available space. Moving a commitment keeps its existing details in a free slot as a draft. Renaming an action-shaped pillar can also copy the original action into a new draft. Never guess a destination or overwrite a slot. The user must confirm affected commitments again. Cancellation, errors and rate limits leave manual planning available.
+
+Run npm test, npm run build and node tests/review-browser.js with CHROMIUM_PATH set as needed. Browser tests use mocked AI responses. For production, deploy the merged server revision to Render (currently tracking release/vision64) and test a fictional plan through Vercel. The frontend deployment alone does not update this endpoint. See [guided planning](guided-planning.md) for later generation work.

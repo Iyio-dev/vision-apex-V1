@@ -18,4 +18,6 @@
 
 2026-12-30 — Phase 5B.2 adds skippable local questions, time choices and editable answers using existing notes. Local build and 31 Node tests passed. Grid and backup checks passed. A Chromium touch test with a completed plan verified discard and scoped reapproval. [Mobile preview](../docs/phase-5b-2-mobile.png). No physical phone or production verification.
 
-Next is 5B.3, explainable input review with explicit consent and manual fallback.
+2026-12-30 — PRs #7 and #8 merged into main with successful Vercel checks. Phase 5B.3 adds local input hints, opt-in batched review and explicit corrections. Local production build, 39 Node tests, Chromium guest, grid, review and backup tests passed. Review checks included four widths, cancellation, failures, draft placement and mocked provider fallback. [Mobile preview with fictional data](../docs/phase-5b-3-mobile.png). No live review or physical phone verification. Render tracks release/vision64, so include the new server route in the release.
+
+Next is 5B.4, opt-in generation by pillar with partial recovery.

@@ -209,7 +209,8 @@ export function validSchedule(s) {
 }
 export function reconcile(previous, next) {
   if (!previous.schedule) return next;
-  const s = { ...previous.schedule, items: { ...previous.schedule.items } };
+  const schedule = next.schedule ?? previous.schedule;
+  const s = { ...schedule, items: { ...schedule.items } };
   for (const p of next.pillars.items) {
     const old = previous.pillars.items.find((q) => q.id === p.id);
     if (

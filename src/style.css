@@ -611,3 +611,48 @@ dialog::backdrop {
   padding: 8px;
   border: 1px solid var(--line);
 }
+.plan-review {
+  background: #f8f6ff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+}
+.plan-review details {
+  margin: 4px 0 0;
+}
+.plan-review summary {
+  min-height: 44px;
+}
+.plan-review .finding {
+  background: white;
+  padding: 14px;
+  border-radius: 12px;
+  margin-top: 12px;
+}
+.finding h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.finding p {
+  margin: 8px 0;
+}
+.finding fieldset {
+  min-width: 0;
+}
+.finding select {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-top: 8px;
+}
+.finding [role="alert"] {
+  color: #992e28;
+}
+.review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
