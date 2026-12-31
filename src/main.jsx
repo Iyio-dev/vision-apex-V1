@@ -1,3 +1,6 @@
+import { Checklists } from "./Checklists";
+import { begin, revise } from "./tracking";
+import { today } from "./schedule";
 import { InputHint } from "./PlanReview";
 import { Continuity } from "./Continuity";
 import { VisionGrid } from "./VisionGrid";
@@ -60,7 +63,7 @@ function Board() {
     </figure>
   );
 }
-function Home({ start, has, confirmed }) {
+function Home({ start, has, confirmed, checklists }) {
   return (
     <>
       <section className="hero">
@@ -85,6 +88,7 @@ function Home({ start, has, confirmed }) {
                 : "Start my vision"}{" "}
             <ArrowRight />
           </button>
+          {checklists}
           <small>
             <LockKeyhole size={15} /> Guest access · Optional cloud sync
           </small>
@@ -155,6 +159,7 @@ function App() {
     persist(next);
   }
   function persist(next) {
+    next = revise(draft, next);
     setDraft(next);
     setError(false);
     if (blocked) return;
@@ -216,6 +221,22 @@ function App() {
     }
     save({ ...draft, step: step + 1 });
   }
+  const checklists =
+    draft.schedule &&
+    (Object.values(draft.schedule.items).some((x) => x.approved) ||
+      Object.keys(draft.tracking || {}).length > 0) ? (
+      <button
+        className="text"
+        onClick={() => {
+          if (!draft.tracking) save(begin(draft, today(draft.schedule.zone)));
+          setOpen(true);
+          setPlanning("checks");
+        }}
+      >
+        <CalendarCheck size={18} />
+        Open checklists
+      </button>
+    ) : null;
   const reset = (
     <button className="text" onClick={() => dialog.current.showModal()}>
       <Trash2 size={16} /> Delete draft
@@ -252,12 +273,23 @@ function App() {
           </aside>
         )}
         {!open ? (
-          <Home start={() => setOpen(true)} has={has} confirmed={confirmed} />
+          <Home
+            checklists={checklists}
+            start={() => setOpen(true)}
+            has={has}
+            confirmed={confirmed}
+          />
         ) : (
           <section
             className={planning === "grid" ? "editor grid-editor" : "editor"}
           >
-            {planning === "grid" ? (
+            {planning === "checks" ? (
+              <Checklists
+                draft={draft}
+                save={save}
+                back={() => setPlanning(false)}
+              />
+            ) : planning === "grid" ? (
               <VisionGrid
                 draft={draft}
                 save={save}
@@ -404,6 +436,8 @@ function App() {
                 Open vision grid <ArrowRight />
               </button>
             )}
+            {(!planning || planning === "schedule" || planning === "grid") &&
+              checklists}
             <footer>
               <p>
                 {warning || blocked

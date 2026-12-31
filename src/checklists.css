@@ -1,0 +1,87 @@
+.checks {
+  overflow-wrap: anywhere;
+}
+.checks button,
+.check-date input {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #f1edfa;
+  color: #4c3383;
+  font-size: 0.94rem;
+  font-weight: 700;
+  min-width: 0;
+  max-width: 100%;
+}
+.checks button:disabled {
+  opacity: 0.42;
+}
+.periods,
+.check-date,
+.check-buttons {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.periods button {
+  flex: 1;
+}
+.periods button[aria-pressed="true"],
+.check-buttons button:first-child {
+  background: #5636ad;
+  color: white;
+}
+.check-date input {
+  flex: 1 1 135px;
+  background: white;
+  border: 1px solid var(--line);
+}
+.check-summary {
+  padding: 20px;
+  border-radius: 20px;
+  background: #f3efff;
+  display: grid;
+  gap: 8px;
+  margin: 18px 0;
+}
+.check-summary h2 {
+  margin: 0;
+  font-size: 1.7rem;
+}
+.check-summary progress {
+  width: 100%;
+  accent-color: #5636ad;
+}
+.check-row {
+  border-bottom: 1px solid var(--line);
+  padding: 20px 0;
+}
+.check-row h3,
+.check-row p {
+  margin: 6px 0;
+}
+.check-label {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #583aa4;
+}
+.check-row[data-state="Done"] .check-label {
+  color: #146653;
+}
+.check-row[data-state="Missed"] .check-label {
+  color: #9e3625;
+}
+.check-row small {
+  display: block;
+  margin-bottom: 10px;
+}
+.checks .text {
+  margin-top: 24px;
+}
+@media (max-width: 490px) {
+  .periods {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}

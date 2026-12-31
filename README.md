@@ -1,6 +1,6 @@
 # Vision64 by APEX
 
-A guest-first annual planner for 2027. Guests can confirm a vision, choose eight personal pillars and schedule 64 commitments. Open the vision grid and choose **Export plan** for a PNG, A4 grid, annual plan or reusable paper checklists. Digital tracking is planned.
+A guest-first annual planner for 2027. Guests can confirm a vision, choose eight personal pillars and schedule 64 commitments. Open the vision grid and choose **Export plan** for a PNG, A4 grid, annual plan or reusable paper checklists. Choose **Open checklists** after confirming a commitment to track it by date.
 
 Use Node 24 and npm. Run `npm ci`, then `npm run dev` for the frontend. Run `npm run build` and `npm start` to serve the built site and GET /api/health on PORT (default 3000). Drafts stay in the current browser and origin. Clearing site storage removes them.
 
@@ -35,3 +35,9 @@ Run `npm run test:backup` after the build. See [backup and account design](docs/
 ### Export checks
 
 After the production build, run `npm run test:export` with Chromium. Downloads are created in the browser. PDF pages use images to preserve the theme and layout, so text cannot be selected. The annual PDF includes drafts. Printable checklists include only confirmed commitments, grouped by frequency, with a blank period field for reuse.
+
+### Digital checklists
+
+Choose **Open checklists** on the home screen or in your vision. Fixed dates appear on Daily and in their scheduled period. For flexible weekly goals, choose Weekly and select the day worked. Undo removes one entry. Past dates can be corrected. Future dates are previews. Tracking stays in the draft and is included in JSON backups and manual cloud sync.
+
+Run `node tests/checklists-browser.js` after building. Deploy the updated server validation before enabling uploads from the new frontend.
