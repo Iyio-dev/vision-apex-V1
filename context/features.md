@@ -6,7 +6,7 @@ Phase 2 adds eight initially blank pillars after vision confirmation. Guests can
 
 Phase 3 adds 64 slots, individual approvals, completion criteria, optional cues, daily/weekly/monthly/yearly scheduling and weekly workload review. Optional server-side AI suggests one empty slot with explicit consent. Provider order is Cloudflare Workers AI, Cohere, then OpenRouter (Meta Llama only). Manual entry works without provider credentials. Actual checklists are Phase 6.
 
-Phase 4 adds an editable 9×9 grid, 3×3 overview, individual pillar grids and mobile list. All views use the same pillar IDs and commitment slots. Includes zoom, three saved theme choices and 20-step session undo. Export is Phase 8.
+Phase 4 adds an editable 9×9 grid, 3×3 overview, individual pillar grids and mobile list. All views use the same pillar IDs and commitment slots. Includes zoom, three saved theme choices and 20-step session undo. See Phase 8 for downloads.
 
 Phase 5 adds JSON backup, validated preview and restore, optional username accounts, one-time recovery codes, explicit upload and pull, revision checks and separate local, cloud and account deletion. See [continuity](../docs/continuity.md).
 
@@ -21,3 +21,5 @@ Phase 5B.4 adds [one-action grid generation](../docs/ai-intelligence.md#phase-5b
 Phase 5B.5 adds [bulk approval and regeneration](../docs/ai-intelligence.md#phase-5b5-review-and-replacement) from the commitment overview and individual pillar lists. Review one pillar or the full grid before approval. Replacements require selection, preview and explicit save. The final workload check still applies.
 
 Phase 5B.6 adds partial grid recovery after reload, cross-tab protection in commitment planning, streamed provider response limits and clearer throttling feedback.
+
+Phase 8 adds a 3000 × 3600 PNG, A4 grid PDF, nine-page annual plan and printable checklists under **Export plan**. Generated locally from the current grid. Only approved items appear on checklists. Digital history remains Phase 6.

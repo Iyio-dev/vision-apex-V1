@@ -308,3 +308,42 @@
     max-width: 100%;
   }
 }
+.export-panel {
+  max-width: 100%;
+  font-size: 0.9rem;
+}
+.export-panel[open] {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+}
+.export-panel summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  color: var(--accent);
+  cursor: pointer;
+  min-height: 44px;
+}
+.export-panel summary::after {
+  content: "+";
+}
+.export-panel[open] summary::after {
+  content: "−";
+}
+.export-panel p {
+  margin: 6px 0 12px;
+  max-width: 65ch;
+  overflow-wrap: anywhere;
+}
+.export-panel p:empty {
+  margin: 0;
+}
+.export-panel .tools button {
+  background: #eee8ff;
+  color: #422a88;
+  min-height: 44px;
+}

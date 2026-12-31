@@ -1,3 +1,4 @@
+import { ExportMenu } from "./ExportMenu";
 import React, { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -219,6 +220,7 @@ export function VisionGrid({ draft, save, restoreSnapshot, back }) {
         </div>
       </div>
       <div className="atlas-head">
+        <ExportMenu draft={draft} count={count} />
         <div role="group" aria-label="Grid view" className="modes">
           {views.map(([v, Icon]) => (
             <button

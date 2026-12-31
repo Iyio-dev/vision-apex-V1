@@ -17,3 +17,7 @@ Each phase gets a reviewable PR, tests and a short context recap. Phase numbers 
 | 9 · Pilot | Verify privacy, CI, production smoke tests, pilot findings and rollback before public launch. |
 
 Use [product scope](product-vision.md), [interview](user-experience.md) and [schedule rules](execution.md) for decisions.
+
+### Phase 8 · Export acceptance
+
+Generate a full 9×9 PNG, A4 grid PDF, annual PDF with details by pillar and reusable checklists by period. Reflect current edits, order and theme. Distinguish drafts and blank slots. Include only approved commitments in checklists. Keep personal content in the browser. Verify long words, page margins, empty states and narrow screens. These paper checklists do not record completion history.
