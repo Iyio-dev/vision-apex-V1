@@ -85,3 +85,58 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+.score,
+.reflection {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+.score progress {
+  width: 100%;
+  accent-color: #5636ad;
+}
+.score p {
+  margin: 0;
+  font-weight: 650;
+  color: #28594e;
+}
+.reflection {
+  font-weight: 700;
+  margin: 24px 0;
+}
+.reflection small,
+.pillar-score small {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #655d74;
+}
+.reflection textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  font-weight: 500;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.pillar-score {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.pillar-score summary {
+  font-weight: 800;
+  cursor: pointer;
+}
+.pillar-score summary small {
+  margin: 5px 0 0 18px;
+}
+.adjust-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+}
+.adjust-row span {
+  min-width: 0;
+}

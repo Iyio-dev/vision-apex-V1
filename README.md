@@ -41,3 +41,7 @@ After the production build, run `npm run test:export` with Chromium. Downloads a
 Choose **Open checklists** on the home screen or in your vision. Fixed dates appear on Daily and in their scheduled period. For flexible weekly goals, choose Weekly and select the day worked. Undo removes one entry. Past dates can be corrected. Future dates are previews. Tracking stays in the draft and is included in JSON backups and manual cloud sync.
 
 Run `node tests/checklists-browser.js` after building. Deploy the updated server validation before enabling uploads from the new frontend.
+
+### Progress reviews
+
+Choose **Open checklists → View progress**. Pick a date and a reporting period. Expand a pillar to review its results or adjust a confirmed commitment. Weekly, monthly and yearly notes save in the draft. Adjustments show the effective date and workload before you apply them. Run the checklist browser suite to verify this flow.

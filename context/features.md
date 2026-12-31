@@ -25,3 +25,5 @@ Phase 5B.6 adds partial grid recovery after reload, cross-tab protection in comm
 Phase 8 adds a 3000 × 3600 PNG, A4 grid PDF, nine-page annual plan and printable checklists under **Export plan**. Generated locally from the current grid. Only approved items appear on checklists. Digital history is described below.
 
 Phase 6 adds [digital checklists](../docs/execution.md) on the home and vision screens for approved commitments. Track by local date, skip, correct, undo and review missed work. Local history survives schedule revisions, JSON restore and explicit cloud sync.
+
+Phase 7 adds progress by period and pillar, separates confirmed outcomes from scheduled actions, stores review notes and previews prospective changes. See [execution rules](../docs/execution.md).

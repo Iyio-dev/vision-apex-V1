@@ -127,7 +127,15 @@ function NumberField({ label, value, max, onChange }) {
     </label>
   );
 }
-export function Editor({ draft, pillar, plan, change, start, modal = false }) {
+export function Editor({
+  draft,
+  pillar,
+  plan,
+  change,
+  start,
+  modal = false,
+  allowRemoval = true,
+}) {
   const key = plan.slot;
   const x = plan.items[key] || emptyItem();
   const [error, setError] = useState("");
@@ -281,7 +289,8 @@ export function Editor({ draft, pillar, plan, change, start, modal = false }) {
         </button>
         <button className="primary">Confirm commitment</button>
       </div>
-      {plan.items[key] &&
+      {allowRemoval &&
+        plan.items[key] &&
         (clearing ? (
           <div className="actions">
             <button type="button" onClick={() => setClearing(false)}>
