@@ -30,3 +30,15 @@ Opening checklists initialises history for approved items using their approval d
 Daily shows fixed dates across all frequencies. Weekly shows named weekdays and flexible targets. Monthly and Yearly show their respective commitments. Quotas count distinct local dates. Outstanding flexible slots enter missed totals after the week closes. A skip consumes one slot without earning completion credit. Outcome commitments use explicit confirmation. Phase 7 covers aggregate outcome reporting.
 
 The same version 1 backup envelope permits optional tracking. Prior backups load without it. Manual cloud sync retains revision checks. Deploy the server validator first. The existing 256 KiB file limit applies to history too. Many revisions with long descriptions can reach the limit.
+
+## Phase 7 acceptance
+
+Report scheduled routines and tasks separately from confirmed outcomes by day, week, month, year and pillar. Count each due occurrence once, show skipped and missed counts, and leave zero denominators unscored. Review notes must survive reload and backup. Preview a revised schedule and its workload before explicit confirmation. Preserve today and previous dates. Test clipped weeks, a week spanning two months, edits, undo and long labels on small screens.
+
+### Phase 7 progress and adjustments
+
+Choose Open checklists → View progress. The period selector sets the reporting window across all frequencies. Each fixed obligation counts once on its due date. Flexible work counts on its marked date and unfilled slots on their closing date once expired. Confirmed outcomes have a separate denominator. Skips and misses remain in the denominator. Pillars use stable slot IDs and current pillar names.
+
+Weekly, monthly and yearly reviews support an optional 300-character note keyed by period and its first date. Notes travel in the private draft, manual sync and file backups. They are excluded from AI requests and printable exports. Deploy the updated server validator before the frontend.
+
+Open a pillar and choose Adjust. The existing commitment editor stages a change locally. Confirm commitment opens a workload preview. Apply schedule change is required to save. Revisions start tomorrow in the plan zone, or January 1 before the plan year. After a monthly occurrence falls due, a revision starts next month. Past annual deadlines cannot be reassigned here. Earlier dates retain their prior wording and status. The revised plan requires a fresh workload acknowledgement before finalisation.

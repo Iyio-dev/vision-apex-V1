@@ -111,7 +111,7 @@ export function rowsFor(tracking, view, date, now) {
                 : day > now
                   ? "Upcoming"
                   : "Due";
-        rows.push({ id, version, item: x, day, status, ...extra });
+        rows.push({ id, version, item: x, day, deadline, status, ...extra });
       };
       if (flexible(x)) {
         if (view !== "Weekly" || v.end < mon || v.start > sun) continue;

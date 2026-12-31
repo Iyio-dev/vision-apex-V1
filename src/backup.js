@@ -1,3 +1,4 @@
+import { validReviews } from "./progress.js";
 import { validateTracking } from "./tracking.js";
 import { newPlan, validPlan } from "./pillars.js";
 import { validSchedule, emptySchedule, emptyItem } from "./schedule.js";
@@ -22,6 +23,7 @@ export function validate(d) {
     "schedule",
     "theme",
     "tracking",
+    "reviews",
   ]);
   if (
     !Array.isArray(d.answers) ||
@@ -51,6 +53,8 @@ export function validate(d) {
     if (!d.schedule) throw Error("Missing schedule");
     validateTracking(d.tracking, fields);
   }
+  if (d.reviews !== undefined && (!d.tracking || !validReviews(d.reviews)))
+    throw Error("Invalid reviews");
   return d;
 }
 export function backup(draft) {

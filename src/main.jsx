@@ -153,13 +153,13 @@ function App() {
       window.scrollTo(0, 0);
     }
   }, [open, step, confirmed, planning]);
-  function save(next) {
+  function save(next, effective) {
     if (next.pillars !== draft.pillars || next.answers !== draft.answers)
       next = reconcile(draft, next);
-    persist(next);
+    persist(next, effective);
   }
-  function persist(next) {
-    next = revise(draft, next);
+  function persist(next, effective) {
+    next = revise(draft, next, effective);
     setDraft(next);
     setError(false);
     if (blocked) return;

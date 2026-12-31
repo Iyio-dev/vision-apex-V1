@@ -78,6 +78,33 @@ try {
     await btn("Next day").tap();
     await btn("Mark done").tap();
     await page.getByText("2 of 2 due completed").waitFor();
+    await btn("View progress").tap();
+    await page
+      .getByText(/50% · 2 of 4 actions completed/)
+      .first()
+      .waitFor();
+    await page.getByLabel(/Weekly review/).fill("More time for reading");
+    await page.locator(".pillar-score summary").first().tap();
+    await btn("Adjust Read 20 pages").tap();
+    await page.getByLabel("Commitment", { exact: true }).fill("Read 10 pages");
+    await btn("Confirm commitment").tap();
+    await btn("Apply schedule change").tap();
+    await open();
+    await page.getByText("Read 20 pages", { exact: true }).waitFor();
+    await btn("Next day").tap();
+    await page.getByText("Read 10 pages", { exact: true }).waitFor();
+    await btn("Weekly").tap();
+    await btn("View progress").tap();
+    assert.equal(
+      await page.getByLabel(/Weekly review/).inputValue(),
+      "More time for reading",
+    );
+    assert.ok(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
+    await btn("Back to checklists").tap();
     await btn("Monthly").tap();
     await page.getByText(/31 Jan/).waitFor();
     await btn("Yearly").tap();
