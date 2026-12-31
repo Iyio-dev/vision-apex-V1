@@ -1,6 +1,6 @@
 # Phase 5B · Guided planning for 2027
 
-After Phase 5 and before checklists, reduce the work of turning a vision into an approved plan. The user chooses what matters. AI can offer drafts and explain concerns. The user makes the decisions. This implementation covers 5B.1, [5B.2](user-experience.md#phase-5b2-acceptance), [5B.3](ai-intelligence.md#phase-5b3-plan-review), [5B.4](ai-intelligence.md#phase-5b4-grid-generation) and [5B.5](ai-intelligence.md#phase-5b5-review-and-replacement). Reliability checks are next.
+After Phase 5 and before checklists, reduce the work of turning a vision into an approved plan. The user chooses what matters. AI can offer drafts and explain concerns. The user makes the decisions. This implementation covers 5B.1, [5B.2](user-experience.md#phase-5b2-acceptance), [5B.3](ai-intelligence.md#phase-5b3-plan-review), [5B.4](ai-intelligence.md#phase-5b4-grid-generation), [5B.5](ai-intelligence.md#phase-5b5-review-and-replacement) and 5B.6 recovery. Physical phone and pilot checks remain open.
 
 ## 5B.1 · Choose eight pillars
 
@@ -53,3 +53,11 @@ Review the whole plan or a pillar. Validate every targeted slot before any appro
 - Pilot target: under five minutes from starting a vision to approving a meaningful grid. Measure completion time, drop-off, revisions and whether users recognise their priorities. Report observed results separately from the target. Do not rush review to hit the target.
 
 Phase 6 consumes approved schedules only. Keep checklist history compatible with backups and sync.
+
+### 5B.6 acceptance checks
+
+Interrupt generation after at least one pillar. Reload, verify saved drafts and resume only vacant slots with explicit consent. Another tab changing the draft must stop active commitment work without overwriting the newer copy. Reject oversized provider streams before parsing, cancel unused responses, and fall back within the existing request budget. Check provider throttling and manual recovery.
+
+On reload the interface derives remaining work from occupied slots. It never automatically restarts requests or stores a separate AI cache. Unsaved replacement previews are discarded. Each provider envelope is limited to 64 KiB during streaming. If the chain fails after throttling, the server returns 429.
+
+For the pilot, ask participants to plan without coaching on their own phones. Record elapsed time to approval, exit step if incomplete, revision count and whether the plan reflects their priorities. Keep goal text out of notes. Report the completion fraction alongside median time for finishers. No participant results yet.

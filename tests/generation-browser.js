@@ -10,10 +10,11 @@ const server = app.listen(0, "127.0.0.1");
 try {
   await new Promise((r) => server.once("listening", r));
   for (const width of [375, 320, 768, 1280]) {
-    const p = await browser.newPage({
+    const context = await browser.newContext({
       viewport: { width, height: 850 },
       hasTouch: true,
     });
+    const p = await context.newPage();
     p.setDefaultTimeout(8000);
     const errors = [],
       calls = [];
@@ -43,13 +44,13 @@ try {
       ([k, d]) => localStorage.setItem(k, JSON.stringify(d)),
       [key, fixture()],
     );
-    let hold = width === 320;
+    let hold = width === 320 || width === 768 || width === 1280;
     let release;
     const pending = new Promise((r) => (release = r));
     await p.route("**/api/v1/generate", async (route) => {
       const input = route.request().postDataJSON();
       calls.push(input.pillarId);
-      if (hold) {
+      if (hold && !(width === 768 && input.pillarId === 1)) {
         await pending;
         return route.abort().catch(() => {});
       }
@@ -65,13 +66,43 @@ try {
       const sent = p.waitForRequest("**/api/v1/generate");
       await tap(start);
       await sent;
-      await tap("Stop generation");
+      if (width === 768) {
+        await p.getByText(/8 of 64 filled/).waitFor();
+        const before = await read();
+        await open();
+        await p.getByText(/You have a partial grid/).waitFor();
+        assert.deepEqual(await read(), before);
+        assert.equal(calls.length, 3);
+      } else if (width === 1280) {
+        const other = await p.context().newPage();
+        await other.goto(p.url());
+        const changed = fixture();
+        changed.schedule.budget = "777";
+        await other.evaluate(
+          ([k, d]) => localStorage.setItem(k, JSON.stringify(d)),
+          [key, changed],
+        );
+        await btn("Reload saved draft").waitFor();
+        release();
+        await tap("Reload saved draft");
+        await btn("View my vision").waitFor();
+        assert.equal(
+          await p.evaluate(
+            (k) => JSON.parse(localStorage.getItem(k)).schedule.budget,
+            key,
+          ),
+          "777",
+        );
+        await other.close();
+        await open();
+      } else await tap("Stop generation");
       hold = false;
       release();
-      await p.getByText(/Stopped\. Completed/).waitFor();
-      assert.deepEqual(await read(), {});
+      if (width === 320) await p.getByText(/Stopped\. Completed/).waitFor();
+      if (width !== 768) assert.deepEqual(await read(), {});
       calls.length = 0;
-      await tap("Resume generation");
+
+      await tap(width === 1280 ? start : "Resume generation");
     } else await btn(start).press("Enter");
     if (width === 375) {
       await btn("Retry missing pillars").waitFor();
@@ -80,8 +111,9 @@ try {
     }
     await p.getByText(/64 of 64 filled/).waitFor();
     await p.getByText(/exceeds your weekly budget/).waitFor();
-    assert.equal(calls.length, width === 375 ? 9 : 8);
-    assert.equal(new Set(calls).size, 8);
+    assert.equal(calls.length, width === 375 ? 9 : width === 768 ? 7 : 8);
+    assert.equal(new Set(calls).size, width === 768 ? 7 : 8);
+    if (width === 768) assert.ok(!calls.includes(1));
     const saved = await read();
     assert.equal(Object.keys(saved).length, 64);
     assert.ok(
@@ -99,9 +131,9 @@ try {
     assert.equal(await btn(start).count(), 0);
     await tap("View draft grid");
     await p.getByRole("heading", { name: "My vision grid" }).waitFor();
-    assert.equal(calls.length, width === 375 ? 9 : 8);
+    assert.equal(calls.length, width === 375 ? 9 : width === 768 ? 7 : 8);
     assert.deepEqual(errors, []);
-    await p.close();
+    await context.close();
     console.log(width, "grid generation passed");
   }
 } finally {

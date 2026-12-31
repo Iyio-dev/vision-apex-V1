@@ -167,3 +167,32 @@ test("all services unavailable leave manual mode available", async () => {
   await assert.rejects(generate(input, adapters, signal()));
   assert.equal(calls.length, 3);
 });
+
+test("oversized streamed response is cancelled and falls back without repair", async () => {
+  let cancelled = false;
+  let calls = 0;
+  const adapters = providers(config, async () => {
+    if (++calls === 1)
+      return new Response(
+        new ReadableStream({
+          pull(controller) {
+            controller.enqueue(new Uint8Array(33000));
+          },
+          cancel() {
+            cancelled = true;
+          },
+        }),
+      );
+    return Response.json({
+      message: { content: [{ type: "text", text: JSON.stringify(idea) }] },
+    });
+  });
+  assert.deepEqual((await generate(input, adapters, signal())).item, idea);
+  assert.equal(calls, 2);
+  assert.ok(cancelled);
+});
+test("throttling survives exhausted fallback", async () => {
+  const { adapters, calls } = simulate(config, [429, 503, 503]);
+  await assert.rejects(generate(input, adapters, signal()), /limited/);
+  assert.equal(calls.length, 3);
+});
