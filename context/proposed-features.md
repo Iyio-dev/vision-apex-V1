@@ -20,5 +20,5 @@
 - **8** · PNG and PDF grids, printable checklists and annual plan.
 - **9** · Minimal analytics, pilot, release verification and deployment.
 
-Phases 5B.1–5B.5 are merged. Phase 5B.6 is in review. Physical phone, pilot and live fallback checks remain open. Phase 6 is next. See [acceptance criteria](../docs/roadmap.md).
+Phase 5B.6 merged. Phase 8 exports moved ahead of digital tracking and are in review. Physical phone, pilot and live fallback checks remain open. Phase 6 is next. See [acceptance criteria](../docs/roadmap.md).
 Defer calendar view, social features, payments, coaching, native apps and shared SSO.
