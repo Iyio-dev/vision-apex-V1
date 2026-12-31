@@ -1,3 +1,4 @@
+import { validateTracking } from "./tracking.js";
 import { newPlan, validPlan } from "./pillars.js";
 import { validSchedule, emptySchedule, emptyItem } from "./schedule.js";
 import { themes } from "./grid.js";
@@ -13,7 +14,15 @@ function fields(value, allowed) {
     throw Error("Invalid plan");
 }
 export function validate(d) {
-  fields(d, ["answers", "confirmed", "step", "pillars", "schedule", "theme"]);
+  fields(d, [
+    "answers",
+    "confirmed",
+    "step",
+    "pillars",
+    "schedule",
+    "theme",
+    "tracking",
+  ]);
   if (
     !Array.isArray(d.answers) ||
     d.answers.length !== 4 ||
@@ -37,6 +46,10 @@ export function validate(d) {
     if (!validSchedule(d.schedule)) throw Error("Invalid schedule");
     for (const item of Object.values(d.schedule.items))
       fields(item, [...Object.keys(emptyItem()), "start"]);
+  }
+  if (d.tracking !== undefined) {
+    if (!d.schedule) throw Error("Missing schedule");
+    validateTracking(d.tracking, fields);
   }
   return d;
 }

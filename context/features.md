@@ -4,7 +4,7 @@ Phase 1 includes the 2027 landing page, fictional example grid, guest interview 
 
 Phase 2 adds eight initially blank pillars after vision confirmation. Guests can name, annotate, reorder, clear and confirm them. Optional follow-ups use local English keyword rules with a free-text fallback. Partial drafts resume in the same browser. Phase 1 answers are preserved. Completion requires eight distinct approvals.
 
-Phase 3 adds 64 slots, individual approvals, completion criteria, optional cues, daily/weekly/monthly/yearly scheduling and weekly workload review. Optional server-side AI suggests one empty slot with explicit consent. Provider order is Cloudflare Workers AI, Cohere, then OpenRouter (Meta Llama only). Manual entry works without provider credentials. Actual checklists are Phase 6.
+Phase 3 adds 64 slots, individual approvals, completion criteria, optional cues, daily/weekly/monthly/yearly scheduling and weekly workload review. Optional server-side AI suggests one empty slot with explicit consent. Provider order is Cloudflare Workers AI, Cohere, then OpenRouter (Meta Llama only). Manual entry works without provider credentials. See Phase 6 for checklists.
 
 Phase 4 adds an editable 9×9 grid, 3×3 overview, individual pillar grids and mobile list. All views use the same pillar IDs and commitment slots. Includes zoom, three saved theme choices and 20-step session undo. See Phase 8 for downloads.
 
@@ -22,4 +22,6 @@ Phase 5B.5 adds [bulk approval and regeneration](../docs/ai-intelligence.md#phas
 
 Phase 5B.6 adds partial grid recovery after reload, cross-tab protection in commitment planning, streamed provider response limits and clearer throttling feedback.
 
-Phase 8 adds a 3000 × 3600 PNG, A4 grid PDF, nine-page annual plan and printable checklists under **Export plan**. Generated locally from the current grid. Only approved items appear on checklists. Digital history remains Phase 6.
+Phase 8 adds a 3000 × 3600 PNG, A4 grid PDF, nine-page annual plan and printable checklists under **Export plan**. Generated locally from the current grid. Only approved items appear on checklists. Digital history is described below.
+
+Phase 6 adds [digital checklists](../docs/execution.md) on the home and vision screens for approved commitments. Track by local date, skip, correct, undo and review missed work. Local history survives schedule revisions, JSON restore and explicit cloud sync.

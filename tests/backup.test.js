@@ -1,3 +1,4 @@
+import { begin } from "../src/tracking.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { backup, unpack } from "../src/backup.js";
@@ -77,7 +78,7 @@ test("private plans, concurrent sync, restart, recovery and deletion", async (t)
     owner: user.owner,
     revision: 0,
     consent: true,
-    backup: backup(example()),
+    backup: backup(begin(example(), "2027-01-01")),
   };
   assert.equal((await call("plan", "", request, "PUT")).status, 401);
   assert.equal(

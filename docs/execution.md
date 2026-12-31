@@ -18,3 +18,15 @@ Ask before moving dates or changing workload. Compare all scheduled minutes agai
 The local draft keys each slot by stable pillar ID and position. Changing a pillar title or notes retains its text but reopens its commitments for review. Changing the main vision reopens all commitments. Reordering preserves approvals. A slot requires distinct wording and a completion criterion. The optional cue is descriptive, with no exact-time collision detection.
 
 Use the confirmed time zone and effective date through December 31. Flexible targets reserve up to one occurrence per available day in partial weeks. Weekly totals include monthly and annual dates and exclude unknown estimates, which are counted separately. The busiest week opens first. Block finalisation if known minutes exceed the weekly budget or fixed dates exceed 24 hours. Acknowledge any missing estimates before finishing. This is a planning estimate. Completion history and checkboxes belong to Phase 6.
+
+## Phase 6 acceptance
+
+Show fixed obligations on their local date and in their own period view. Record flexible weekly work once per local day up to the target. Allow explicit corrections on past dates. Never mark future work. Preserve the old wording for elapsed dates and retain today's recorded result when a slot changes. Keep the same history on reload, JSON restore and manual sync. Test dates around midnight, partial weeks, month ends, skipped work, edits and year rollover.
+
+### Storage and display
+
+Opening checklists initialises history for approved items using their approval dates. Older entries without an effective date start on first opening, clipped to the plan year. Revising a tracked item closes the previous range yesterday or on its last recorded date, whichever is later. Each version stores wording, schedule, inclusive dates and a compact string indexed from 1 January. D means done, S means skipped and a dot means unrecorded. Only explicit marks are persisted. Missed and upcoming states are calculated in the current plan time zone.
+
+Daily shows fixed dates across all frequencies. Weekly shows named weekdays and flexible targets. Monthly and Yearly show their respective commitments. Quotas count distinct local dates. Outstanding flexible slots enter missed totals after the week closes. A skip consumes one slot without earning completion credit. Outcome commitments use explicit confirmation. Phase 7 covers aggregate outcome reporting.
+
+The same version 1 backup envelope permits optional tracking. Prior backups load without it. Manual cloud sync retains revision checks. Deploy the server validator first. The existing 256 KiB file limit applies to history too. Many revisions with long descriptions can reach the limit.
