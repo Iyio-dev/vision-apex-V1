@@ -24,4 +24,4 @@
 
 2026-12-30 — PR #10 merged. Vercel reported success and Render marked the matching release live. Phase 5B.5 adds scope-based approval, manual edits, draft rejection and opt-in replacement previews. Local build, 49 Node tests, guest, grid, generation and bulk review at four Chromium widths, plus backup checks passed. [Mobile comparison](../docs/phase-5b-5-mobile.png) uses fictional input. Mocked regeneration covered partial failure, discard and selective application. No physical device or live provider verification.
 
-Next is 5B.6, reliability and mobile checks. Update Render alongside Vercel after merge.
+2026-12-31 — PR #11 merged. Phase 5B.6 adds recovery and provider limits. Build, 51 Node tests and six Chromium suites passed, including interrupted generation, second-tab edits, four viewport widths and backup conflicts. Production before this branch returned healthy and generated one valid fictional sketching commitment via Vercel. Provider fallback was simulated. No physical phone or timed pilot yet. Release both services after merge.

@@ -1,3 +1,4 @@
+import { key as draftKey } from "./draft";
 import { BulkReview } from "./BulkReview";
 import { GridGenerator } from "./GridGenerator";
 import { InputHint, PlanReview } from "./PlanReview";
@@ -317,6 +318,18 @@ export function Commitments({ draft, save, back, grid }) {
   const change = (patch) => save({ ...draft, schedule: { ...plan, ...patch } });
   const [week, setWeek] = useState("");
   const [reviewing, setReviewing] = useState(false);
+  const [stale, setStale] = useState(false);
+  useEffect(() => {
+    function changed(event) {
+      if (
+        event.storageArea === localStorage &&
+        (event.key === draftKey || event.key === null)
+      )
+        setStale(true);
+    }
+    window.addEventListener("storage", changed);
+    return () => window.removeEventListener("storage", changed);
+  }, []);
   const [generating, setGenerating] = useState(false);
   const [ack, setAck] = useState(false);
   useEffect(() => {
@@ -324,6 +337,19 @@ export function Commitments({ draft, save, back, grid }) {
     window.scrollTo(0, 0);
     setAck(false);
   }, [slot, plan.pillar, finished, reviewing]);
+  if (stale)
+    return (
+      <section role="alert">
+        <h1>Draft changed in another tab</h1>
+        <p>
+          Planning is paused to protect the newer copy. Use Backups to download
+          this version before reloading if you need it.
+        </p>
+        <button className="primary" onClick={() => window.location.reload()}>
+          Reload saved draft
+        </button>
+      </section>
+    );
   const { weeks, count, unknown, peak, impossible } = workload(items, start);
   const validBudget = Number(plan.budget) > 0 && Number(plan.budget) <= 10080;
   const conflicts = weeks.filter(

@@ -37,6 +37,8 @@ export function GridGenerator({
   const generated = Object.values(plan.items).filter(
     (x) => x.source === "AI" && !x.approved,
   );
+  const partial =
+    pending > 0 && Object.values(plan.items).some((x) => x.source === "AI");
   const estimate = generated.length ? gridEstimate(plan.items, start) : null;
   const limit = Number(plan.budget);
   const invalid =
@@ -101,12 +103,24 @@ export function GridGenerator({
         {generated.length === 1 ? "draft" : "drafts"}
       </p>
       {busy ? (
-        <button className="text" onClick={stop}>
-          Stop generation
-        </button>
+        <>
+          <p>
+            Keep this page open. Each finished pillar is added to your draft as
+            it arrives.
+          </p>
+          <button className="text" onClick={stop}>
+            Stop generation
+          </button>
+        </>
       ) : (
         pending > 0 && (
           <>
+            {partial && !stopped && !failed.length && (
+              <p>
+                You have a partial grid. Resume to fill only empty slots, or
+                continue manually below.
+              </p>
+            )}
             {stopped && <p>Stopped. Completed drafts are still here.</p>}
             {failed.length > 0 && (
               <p role="alert">
@@ -139,7 +153,7 @@ export function GridGenerator({
               <button className="primary" disabled={invalid} onClick={run}>
                 {failed.length && !stopped
                   ? "Retry missing pillars"
-                  : stopped
+                  : stopped || partial
                     ? "Resume generation"
                     : "Generate my 2027 Vision Grid"}
               </button>
